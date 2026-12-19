@@ -1,0 +1,623 @@
+Order ID,Date,Revenue (EUR),Source,Platform,Campaign,New customer
+KO-10401,2026-11-01,116.50,google,Web shop,Search - Brand,yes
+KO-10402,2026-11-01,58.06,google,App,Search - Brand,no
+KO-10403,2026-11-01,34.97,google,Web shop,Search - Brand,no
+KO-10404,2026-11-01,104.02,google,App,Search - Brand,yes
+KO-10405,2026-11-01,74.60,google,Web shop,Search - Brand,yes
+KO-10406,2026-11-01,132.97,google,Web shop,Search - Hiking boots,yes
+KO-10407,2026-11-01,81.89,google,App,Search - Hiking boots,no
+KO-10408,2026-11-01,80.76,google,Web shop,Search - Hiking boots,no
+KO-10409,2026-11-01,26.23,meta,App,Prospecting - Video,yes
+KO-10410,2026-11-01,67.63,meta,App,Prospecting - Video,yes
+KO-10411,2026-11-01,53.61,meta,App,Prospecting - Video,yes
+KO-10412,2026-11-01,60.80,meta,App,Retargeting - Carousel,yes
+KO-10413,2026-11-01,67.42,meta,App,Retargeting - Carousel,no
+KO-10414,2026-11-01,68.75,organic,Web shop,,no
+KO-10415,2026-11-01,86.65,organic,App,,yes
+KO-10416,2026-11-01,88.76,organic,App,,no
+KO-10417,2026-11-01,76.25,organic,Web shop,,no
+KO-10418,2026-11-01,89.28,organic,Web shop,,no
+KO-10419,2026-11-01,72.48,organic,Web shop,,yes
+KO-10420,2026-11-01,34.23,organic,Web shop,,yes
+KO-10421,2026-11-01,96.72,direct,Web shop,,no
+KO-10422,2026-11-01,75.03,direct,App,,no
+KO-10423,2026-11-01,51.53,email,Web shop,,no
+KO-10424,2026-11-02,42.67,google,Web shop,Search - Brand,no
+KO-10425,2026-11-02,75.74,google,App,Search - Brand,no
+KO-10426,2026-11-02,40.04,google,App,Search - Brand,no
+KO-10427,2026-11-02,76.61,google,Web shop,Search - Brand,yes
+KO-10428,2026-11-02,83.73,google,Web shop,Search - Hiking boots,yes
+KO-10429,2026-11-02,33.72,google,App,Performance Max,yes
+KO-10430,2026-11-02,103.13,meta,Web shop,Retargeting - Carousel,yes
+KO-10431,2026-11-02,40.60,meta,Web shop,Retargeting - Carousel,no
+KO-10432,2026-11-02,80.56,organic,Web shop,,no
+KO-10433,2026-11-02,50.69,organic,Web shop,,no
+KO-10434,2026-11-02,40.68,organic,App,,no
+KO-10435,2026-11-02,66.31,organic,App,,yes
+KO-10436,2026-11-02,102.09,organic,App,,no
+KO-10437,2026-11-02,73.65,organic,Web shop,,no
+KO-10438,2026-11-02,90.91,organic,Web shop,,no
+KO-10439,2026-11-02,95.46,direct,App,,yes
+KO-10440,2026-11-02,55.33,direct,Web shop,,yes
+KO-10441,2026-11-02,119.82,direct,Web shop,,no
+KO-10442,2026-11-02,62.32,direct,App,,yes
+KO-10443,2026-11-02,78.74,direct,Web shop,,no
+KO-10444,2026-11-02,99.76,email,Web shop,,yes
+KO-10445,2026-11-02,41.96,email,App,,no
+KO-10446,2026-11-03,131.60,google,Web shop,Search - Brand,no
+KO-10447,2026-11-03,91.50,google,Web shop,Search - Brand,no
+KO-10448,2026-11-03,59.16,google,Web shop,Search - Brand,no
+KO-10449,2026-11-03,70.26,meta,Web shop,Retargeting - Carousel,yes
+KO-10450,2026-11-03,106.63,meta,App,Retargeting - Carousel,no
+KO-10451,2026-11-03,79.22,meta,Web shop,Retargeting - Carousel,yes
+KO-10452,2026-11-03,32.67,organic,App,,no
+KO-10453,2026-11-03,70.22,organic,Web shop,,no
+KO-10454,2026-11-03,29.61,organic,Web shop,,no
+KO-10455,2026-11-03,48.54,direct,App,,no
+KO-10456,2026-11-03,72.56,direct,Web shop,,no
+KO-10457,2026-11-03,82.18,direct,App,,yes
+KO-10458,2026-11-03,41.42,direct,Web shop,,no
+KO-10459,2026-11-03,83.03,email,Web shop,,no
+KO-10460,2026-11-03,49.43,email,Web shop,,yes
+KO-10461,2026-11-03,62.91,email,Web shop,,no
+KO-10462,2026-11-03,57.50,email,App,,no
+KO-10463,2026-11-04,75.29,google,Web shop,Search - Brand,no
+KO-10464,2026-11-04,69.04,google,Web shop,Search - Brand,no
+KO-10465,2026-11-04,83.30,google,Web shop,Search - Brand,no
+KO-10466,2026-11-04,47.46,google,Web shop,Search - Brand,yes
+KO-10467,2026-11-04,40.35,google,Web shop,Performance Max,yes
+KO-10468,2026-11-04,98.04,meta,Web shop,Retargeting - Carousel,yes
+KO-10469,2026-11-04,92.10,organic,Web shop,,no
+KO-10470,2026-11-04,76.06,organic,Web shop,,no
+KO-10471,2026-11-04,100.55,organic,App,,no
+KO-10472,2026-11-04,68.09,direct,Web shop,,no
+KO-10473,2026-11-04,42.14,direct,Web shop,,no
+KO-10474,2026-11-04,99.17,email,Web shop,,no
+KO-10475,2026-11-04,59.92,email,Web shop,,no
+KO-10476,2026-11-04,45.14,email,App,,no
+KO-10477,2026-11-04,64.77,email,App,,no
+KO-10478,2026-11-05,85.38,google,Web shop,Search - Brand,no
+KO-10479,2026-11-05,62.85,google,App,Search - Brand,yes
+KO-10480,2026-11-05,69.80,google,Web shop,Search - Brand,yes
+KO-10481,2026-11-05,43.68,google,App,Search - Brand,no
+KO-10482,2026-11-05,34.03,google,App,Search - Brand,yes
+KO-10483,2026-11-05,71.71,google,App,Search - Brand,yes
+KO-10484,2026-11-05,59.75,google,Web shop,Search - Brand,no
+KO-10485,2026-11-05,48.80,google,App,Search - Hiking boots,yes
+KO-10486,2026-11-05,88.52,google,App,Performance Max,no
+KO-10487,2026-11-05,45.69,google,Web shop,Performance Max,yes
+KO-10488,2026-11-05,43.05,google,Web shop,Performance Max,yes
+KO-10489,2026-11-05,60.35,meta,App,Retargeting - Carousel,no
+KO-10490,2026-11-05,61.72,meta,App,Retargeting - Carousel,no
+KO-10491,2026-11-05,72.53,organic,Web shop,,yes
+KO-10492,2026-11-05,35.63,organic,Web shop,,yes
+KO-10493,2026-11-05,80.92,organic,Web shop,,no
+KO-10494,2026-11-05,62.73,organic,Web shop,,no
+KO-10495,2026-11-05,68.91,direct,App,,no
+KO-10496,2026-11-05,111.73,direct,App,,no
+KO-10497,2026-11-05,49.45,direct,App,,no
+KO-10498,2026-11-05,56.27,email,Web shop,,no
+KO-10499,2026-11-05,87.66,email,Web shop,,no
+KO-10500,2026-11-05,49.12,email,App,,no
+KO-10501,2026-11-06,83.72,google,App,Search - Brand,no
+KO-10502,2026-11-06,52.20,google,App,Search - Brand,no
+KO-10503,2026-11-06,77.32,google,App,Search - Brand,no
+KO-10504,2026-11-06,114.37,google,Web shop,Search - Brand,no
+KO-10505,2026-11-06,136.40,google,Web shop,Search - Hiking boots,yes
+KO-10506,2026-11-06,96.35,google,Web shop,Performance Max,no
+KO-10507,2026-11-06,68.48,google,App,Performance Max,yes
+KO-10508,2026-11-06,64.29,google,Web shop,Performance Max,yes
+KO-10509,2026-11-06,95.60,meta,App,Retargeting - Carousel,no
+KO-10510,2026-11-06,83.50,meta,Web shop,Retargeting - Carousel,no
+KO-10511,2026-11-06,72.38,meta,Web shop,Retargeting - Carousel,yes
+KO-10512,2026-11-06,87.50,organic,Web shop,,no
+KO-10513,2026-11-06,76.93,organic,Web shop,,yes
+KO-10514,2026-11-06,119.70,organic,Web shop,,no
+KO-10515,2026-11-06,79.32,organic,Web shop,,no
+KO-10516,2026-11-06,77.98,organic,App,,no
+KO-10517,2026-11-06,85.67,organic,Web shop,,no
+KO-10518,2026-11-06,84.96,direct,Web shop,,no
+KO-10519,2026-11-06,33.90,direct,Web shop,,yes
+KO-10520,2026-11-06,80.93,direct,Web shop,,no
+KO-10521,2026-11-06,61.56,direct,App,,no
+KO-10522,2026-11-06,101.44,email,App,,yes
+KO-10523,2026-11-06,79.03,email,App,,no
+KO-10524,2026-11-06,63.11,email,Web shop,,no
+KO-10525,2026-11-07,66.33,google,App,Search - Brand,yes
+KO-10526,2026-11-07,89.87,google,App,Search - Brand,no
+KO-10527,2026-11-07,113.82,google,App,Search - Brand,yes
+KO-10528,2026-11-07,81.42,google,App,Search - Brand,no
+KO-10529,2026-11-07,75.56,google,Web shop,Search - Hiking boots,yes
+KO-10530,2026-11-07,55.44,google,App,Performance Max,yes
+KO-10531,2026-11-07,75.95,google,App,Performance Max,yes
+KO-10532,2026-11-07,70.18,google,App,Performance Max,yes
+KO-10533,2026-11-07,80.69,organic,App,,no
+KO-10534,2026-11-07,82.16,organic,Web shop,,no
+KO-10535,2026-11-07,90.42,organic,App,,no
+KO-10536,2026-11-07,59.75,organic,Web shop,,no
+KO-10537,2026-11-07,76.18,organic,Web shop,,no
+KO-10538,2026-11-07,49.25,organic,App,,yes
+KO-10539,2026-11-07,70.71,direct,App,,yes
+KO-10540,2026-11-07,70.55,direct,App,,no
+KO-10541,2026-11-07,88.65,email,App,,no
+KO-10542,2026-11-07,101.66,email,App,,no
+KO-10543,2026-11-08,70.21,google,Web shop,Search - Brand,yes
+KO-10544,2026-11-08,104.05,google,Web shop,Search - Brand,no
+KO-10545,2026-11-08,101.95,google,Web shop,Search - Brand,yes
+KO-10546,2026-11-08,95.66,google,Web shop,Search - Brand,yes
+KO-10547,2026-11-08,85.60,google,App,Search - Brand,yes
+KO-10548,2026-11-08,107.87,google,App,Search - Hiking boots,yes
+KO-10549,2026-11-08,39.53,google,Web shop,Performance Max,no
+KO-10550,2026-11-08,80.55,meta,App,Retargeting - Carousel,no
+KO-10551,2026-11-08,78.88,organic,Web shop,,yes
+KO-10552,2026-11-08,99.33,organic,App,,no
+KO-10553,2026-11-08,78.96,organic,App,,no
+KO-10554,2026-11-08,60.35,organic,Web shop,,no
+KO-10555,2026-11-08,70.84,direct,Web shop,,no
+KO-10556,2026-11-08,50.65,direct,App,,yes
+KO-10557,2026-11-08,70.28,email,Web shop,,no
+KO-10558,2026-11-09,69.52,google,App,Search - Brand,yes
+KO-10559,2026-11-09,72.08,google,Web shop,Search - Brand,yes
+KO-10560,2026-11-09,38.33,google,Web shop,Search - Brand,no
+KO-10561,2026-11-09,81.33,google,Web shop,Search - Brand,yes
+KO-10562,2026-11-09,64.11,google,Web shop,Search - Brand,no
+KO-10563,2026-11-09,73.81,google,Web shop,Search - Brand,no
+KO-10564,2026-11-09,84.95,google,Web shop,Search - Brand,no
+KO-10565,2026-11-09,61.67,google,App,Performance Max,yes
+KO-10566,2026-11-09,63.61,google,Web shop,Performance Max,yes
+KO-10567,2026-11-09,74.36,meta,App,Prospecting - Video,yes
+KO-10568,2026-11-09,69.64,meta,Web shop,Prospecting - Video,yes
+KO-10569,2026-11-09,58.89,meta,App,Retargeting - Carousel,no
+KO-10570,2026-11-09,64.95,meta,App,Retargeting - Carousel,no
+KO-10571,2026-11-09,83.78,meta,Web shop,Retargeting - Carousel,yes
+KO-10572,2026-11-09,102.41,organic,Web shop,,yes
+KO-10573,2026-11-09,91.36,organic,Web shop,,no
+KO-10574,2026-11-09,39.24,organic,Web shop,,no
+KO-10575,2026-11-09,77.90,organic,Web shop,,no
+KO-10576,2026-11-09,77.53,direct,Web shop,,no
+KO-10577,2026-11-09,111.42,direct,App,,no
+KO-10578,2026-11-09,73.64,direct,Web shop,,no
+KO-10579,2026-11-09,59.99,direct,App,,no
+KO-10580,2026-11-09,84.60,email,App,,no
+KO-10581,2026-11-09,57.69,email,App,,yes
+KO-10582,2026-11-10,65.97,google,Web shop,Search - Brand,no
+KO-10583,2026-11-10,45.52,google,Web shop,Search - Brand,no
+KO-10584,2026-11-10,59.07,google,Web shop,Search - Brand,no
+KO-10585,2026-11-10,69.75,google,Web shop,Search - Brand,no
+KO-10586,2026-11-10,85.66,google,Web shop,Performance Max,yes
+KO-10587,2026-11-10,102.45,google,Web shop,Performance Max,yes
+KO-10588,2026-11-10,77.31,google,Web shop,Performance Max,yes
+KO-10589,2026-11-10,61.90,google,Web shop,Performance Max,yes
+KO-10590,2026-11-10,67.82,meta,App,Prospecting - Video,no
+KO-10591,2026-11-10,63.84,meta,App,Retargeting - Carousel,no
+KO-10592,2026-11-10,80.60,organic,App,,yes
+KO-10593,2026-11-10,63.92,organic,App,,no
+KO-10594,2026-11-10,96.71,organic,App,,yes
+KO-10595,2026-11-10,87.68,organic,Web shop,,no
+KO-10596,2026-11-10,80.26,organic,Web shop,,no
+KO-10597,2026-11-10,97.09,organic,Web shop,,no
+KO-10598,2026-11-10,53.53,organic,Web shop,,yes
+KO-10599,2026-11-10,68.54,direct,Web shop,,no
+KO-10600,2026-11-10,67.70,direct,Web shop,,no
+KO-10601,2026-11-10,80.50,direct,App,,no
+KO-10602,2026-11-10,27.65,email,Web shop,,no
+KO-10603,2026-11-10,29.72,email,Web shop,,yes
+KO-10604,2026-11-11,94.55,google,Web shop,Search - Brand,no
+KO-10605,2026-11-11,71.19,google,Web shop,Search - Hiking boots,yes
+KO-10606,2026-11-11,49.51,meta,App,Prospecting - Video,yes
+KO-10607,2026-11-11,57.88,meta,App,Prospecting - Video,yes
+KO-10608,2026-11-11,41.91,meta,Web shop,Retargeting - Carousel,no
+KO-10609,2026-11-11,97.19,organic,Web shop,,no
+KO-10610,2026-11-11,103.76,organic,Web shop,,no
+KO-10611,2026-11-11,67.26,organic,Web shop,,no
+KO-10612,2026-11-11,62.44,organic,Web shop,,no
+KO-10613,2026-11-11,66.50,organic,Web shop,,yes
+KO-10614,2026-11-11,48.32,organic,Web shop,,no
+KO-10615,2026-11-11,61.65,organic,Web shop,,yes
+KO-10616,2026-11-11,47.21,direct,App,,no
+KO-10617,2026-11-11,95.24,direct,App,,no
+KO-10618,2026-11-11,78.93,direct,App,,no
+KO-10619,2026-11-11,56.71,direct,Web shop,,no
+KO-10620,2026-11-11,63.90,email,Web shop,,no
+KO-10621,2026-11-11,77.69,email,App,,no
+KO-10622,2026-11-11,87.06,email,Web shop,,no
+KO-10623,2026-11-12,85.08,google,Web shop,Search - Brand,no
+KO-10624,2026-11-12,29.42,google,Web shop,Search - Brand,yes
+KO-10625,2026-11-12,53.59,google,Web shop,Search - Brand,no
+KO-10626,2026-11-12,100.14,google,Web shop,Search - Hiking boots,yes
+KO-10627,2026-11-12,77.66,google,App,Performance Max,yes
+KO-10628,2026-11-12,79.51,meta,App,Retargeting - Carousel,no
+KO-10629,2026-11-12,44.84,organic,Web shop,,no
+KO-10630,2026-11-12,94.83,organic,Web shop,,no
+KO-10631,2026-11-12,107.67,organic,Web shop,,no
+KO-10632,2026-11-12,64.02,organic,Web shop,,yes
+KO-10633,2026-11-12,62.34,organic,Web shop,,no
+KO-10634,2026-11-12,87.37,organic,Web shop,,no
+KO-10635,2026-11-12,78.95,organic,Web shop,,no
+KO-10636,2026-11-12,100.29,direct,App,,no
+KO-10637,2026-11-12,89.00,direct,App,,no
+KO-10638,2026-11-12,53.94,direct,App,,yes
+KO-10639,2026-11-12,101.33,email,App,,no
+KO-10640,2026-11-12,86.26,email,Web shop,,yes
+KO-10641,2026-11-12,95.17,email,App,,yes
+KO-10642,2026-11-12,56.71,email,Web shop,,no
+KO-10643,2026-11-13,44.98,google,App,Search - Brand,no
+KO-10644,2026-11-13,53.94,google,Web shop,Search - Brand,yes
+KO-10645,2026-11-13,82.69,google,Web shop,Search - Brand,no
+KO-10646,2026-11-13,57.33,google,Web shop,Search - Brand,no
+KO-10647,2026-11-13,97.28,google,Web shop,Search - Brand,no
+KO-10648,2026-11-13,123.97,google,Web shop,Performance Max,yes
+KO-10649,2026-11-13,76.46,meta,App,Prospecting - Video,no
+KO-10650,2026-11-13,92.94,meta,Web shop,Retargeting - Carousel,no
+KO-10651,2026-11-13,77.64,organic,Web shop,,yes
+KO-10652,2026-11-13,106.95,organic,Web shop,,no
+KO-10653,2026-11-13,53.94,organic,Web shop,,yes
+KO-10654,2026-11-13,50.01,organic,App,,no
+KO-10655,2026-11-13,69.05,organic,Web shop,,no
+KO-10656,2026-11-13,84.22,direct,App,,no
+KO-10657,2026-11-13,105.48,direct,App,,no
+KO-10658,2026-11-13,78.05,direct,Web shop,,no
+KO-10659,2026-11-13,56.59,direct,App,,no
+KO-10660,2026-11-13,60.97,direct,Web shop,,no
+KO-10661,2026-11-13,70.49,email,Web shop,,no
+KO-10662,2026-11-13,102.40,email,Web shop,,no
+KO-10663,2026-11-13,49.28,email,App,,yes
+KO-10664,2026-11-13,95.24,email,Web shop,,yes
+KO-10665,2026-11-14,60.67,google,Web shop,Search - Brand,yes
+KO-10666,2026-11-14,80.15,google,Web shop,Search - Brand,no
+KO-10667,2026-11-14,53.18,google,App,Search - Brand,no
+KO-10668,2026-11-14,60.20,google,Web shop,Search - Brand,yes
+KO-10669,2026-11-14,44.94,google,App,Search - Hiking boots,no
+KO-10670,2026-11-14,89.36,meta,App,Retargeting - Carousel,no
+KO-10671,2026-11-14,54.74,meta,Web shop,Retargeting - Carousel,no
+KO-10672,2026-11-14,84.08,organic,Web shop,,no
+KO-10673,2026-11-14,97.56,organic,Web shop,,no
+KO-10674,2026-11-14,58.59,organic,Web shop,,no
+KO-10675,2026-11-14,85.12,organic,Web shop,,no
+KO-10676,2026-11-14,69.85,organic,Web shop,,yes
+KO-10677,2026-11-14,54.79,organic,Web shop,,yes
+KO-10678,2026-11-14,84.33,organic,Web shop,,yes
+KO-10679,2026-11-14,39.25,direct,Web shop,,yes
+KO-10680,2026-11-14,107.80,direct,Web shop,,no
+KO-10681,2026-11-14,30.73,direct,Web shop,,no
+KO-10682,2026-11-14,89.81,email,Web shop,,no
+KO-10683,2026-11-15,95.89,google,Web shop,Search - Brand,no
+KO-10684,2026-11-15,52.64,google,Web shop,Search - Brand,yes
+KO-10685,2026-11-15,55.91,google,Web shop,Search - Brand,yes
+KO-10686,2026-11-15,117.28,google,Web shop,Search - Brand,no
+KO-10687,2026-11-15,152.31,google,Web shop,Search - Hiking boots,yes
+KO-10688,2026-11-15,59.10,google,Web shop,Performance Max,yes
+KO-10689,2026-11-15,40.82,google,Web shop,Performance Max,yes
+KO-10690,2026-11-15,73.48,meta,Web shop,Retargeting - Carousel,no
+KO-10691,2026-11-15,51.65,meta,Web shop,Retargeting - Carousel,no
+KO-10692,2026-11-15,26.92,organic,App,,no
+KO-10693,2026-11-15,49.98,organic,App,,no
+KO-10694,2026-11-15,74.11,organic,Web shop,,no
+KO-10695,2026-11-15,41.72,organic,App,,no
+KO-10696,2026-11-15,66.39,organic,App,,yes
+KO-10697,2026-11-15,86.14,organic,App,,no
+KO-10698,2026-11-15,93.33,direct,Web shop,,yes
+KO-10699,2026-11-15,77.80,direct,Web shop,,no
+KO-10700,2026-11-15,64.26,direct,Web shop,,yes
+KO-10701,2026-11-15,62.09,email,App,,no
+KO-10702,2026-11-15,70.57,email,Web shop,,no
+KO-10703,2026-11-16,59.09,google,Web shop,Search - Brand,no
+KO-10704,2026-11-16,51.07,google,App,Search - Brand,yes
+KO-10705,2026-11-16,85.45,google,Web shop,Search - Brand,no
+KO-10706,2026-11-16,114.17,google,Web shop,Search - Brand,no
+KO-10707,2026-11-16,97.63,google,App,Search - Brand,yes
+KO-10708,2026-11-16,114.04,google,Web shop,Search - Hiking boots,no
+KO-10709,2026-11-16,85.79,google,Web shop,Performance Max,yes
+KO-10710,2026-11-16,85.07,google,Web shop,Performance Max,yes
+KO-10711,2026-11-16,99.40,google,Web shop,Performance Max,yes
+KO-10712,2026-11-16,76.79,google,Web shop,Performance Max,no
+KO-10713,2026-11-16,50.58,google,App,Performance Max,yes
+KO-10714,2026-11-16,67.24,meta,App,Retargeting - Carousel,yes
+KO-10715,2026-11-16,99.24,meta,App,Retargeting - Carousel,yes
+KO-10716,2026-11-16,79.43,meta,App,Retargeting - Carousel,no
+KO-10717,2026-11-16,105.66,organic,App,,no
+KO-10718,2026-11-16,83.70,organic,Web shop,,no
+KO-10719,2026-11-16,112.85,organic,Web shop,,yes
+KO-10720,2026-11-16,63.78,organic,App,,yes
+KO-10721,2026-11-16,42.98,direct,Web shop,,yes
+KO-10722,2026-11-16,77.41,direct,App,,no
+KO-10723,2026-11-16,72.24,direct,App,,no
+KO-10724,2026-11-16,43.21,direct,App,,no
+KO-10725,2026-11-16,54.82,email,Web shop,,no
+KO-10726,2026-11-16,75.92,email,Web shop,,no
+KO-10727,2026-11-17,73.86,google,App,Search - Brand,no
+KO-10728,2026-11-17,48.82,google,Web shop,Search - Brand,no
+KO-10729,2026-11-17,75.70,google,Web shop,Search - Brand,no
+KO-10730,2026-11-17,38.49,google,Web shop,Search - Brand,no
+KO-10731,2026-11-17,78.43,google,App,Search - Hiking boots,no
+KO-10732,2026-11-17,93.95,google,Web shop,Search - Hiking boots,yes
+KO-10733,2026-11-17,92.05,google,App,Performance Max,no
+KO-10734,2026-11-17,97.17,google,Web shop,Performance Max,yes
+KO-10735,2026-11-17,74.14,meta,App,Prospecting - Video,no
+KO-10736,2026-11-17,58.59,meta,App,Retargeting - Carousel,yes
+KO-10737,2026-11-17,65.88,meta,App,Retargeting - Carousel,no
+KO-10738,2026-11-17,93.28,organic,Web shop,,no
+KO-10739,2026-11-17,59.62,organic,Web shop,,no
+KO-10740,2026-11-17,87.04,organic,App,,no
+KO-10741,2026-11-17,55.52,organic,App,,yes
+KO-10742,2026-11-17,58.47,organic,Web shop,,no
+KO-10743,2026-11-17,38.33,direct,Web shop,,no
+KO-10744,2026-11-17,75.82,direct,Web shop,,yes
+KO-10745,2026-11-17,86.06,direct,App,,no
+KO-10746,2026-11-17,62.63,direct,App,,no
+KO-10747,2026-11-17,80.81,direct,Web shop,,no
+KO-10748,2026-11-17,89.48,email,Web shop,,yes
+KO-10749,2026-11-18,113.83,google,App,Search - Brand,yes
+KO-10750,2026-11-18,53.49,google,Web shop,Search - Brand,no
+KO-10751,2026-11-18,85.99,google,Web shop,Search - Brand,yes
+KO-10752,2026-11-18,35.07,google,Web shop,Search - Brand,yes
+KO-10753,2026-11-18,26.56,google,App,Search - Hiking boots,no
+KO-10754,2026-11-18,82.47,google,Web shop,Search - Hiking boots,yes
+KO-10755,2026-11-18,54.14,google,App,Search - Hiking boots,no
+KO-10756,2026-11-18,77.24,google,Web shop,Performance Max,yes
+KO-10757,2026-11-18,36.84,google,Web shop,Performance Max,yes
+KO-10758,2026-11-18,61.58,meta,App,Prospecting - Video,yes
+KO-10759,2026-11-18,93.30,organic,Web shop,,yes
+KO-10760,2026-11-18,70.99,organic,Web shop,,no
+KO-10761,2026-11-18,81.12,organic,App,,yes
+KO-10762,2026-11-18,76.83,organic,App,,no
+KO-10763,2026-11-18,98.17,organic,Web shop,,no
+KO-10764,2026-11-18,83.51,organic,App,,no
+KO-10765,2026-11-18,66.13,direct,App,,yes
+KO-10766,2026-11-18,111.88,direct,App,,yes
+KO-10767,2026-11-18,34.26,direct,App,,no
+KO-10768,2026-11-18,108.73,email,App,,yes
+KO-10769,2026-11-18,83.10,email,App,,no
+KO-10770,2026-11-18,66.40,email,App,,no
+KO-10771,2026-11-19,70.23,google,Web shop,Search - Brand,no
+KO-10772,2026-11-19,19.90,google,Web shop,Search - Brand,no
+KO-10773,2026-11-19,44.04,google,Web shop,Search - Brand,no
+KO-10774,2026-11-19,89.06,google,App,Search - Hiking boots,yes
+KO-10775,2026-11-19,83.06,meta,App,Prospecting - Video,yes
+KO-10776,2026-11-19,27.48,meta,App,Retargeting - Carousel,yes
+KO-10777,2026-11-19,40.19,meta,App,Retargeting - Carousel,yes
+KO-10778,2026-11-19,86.10,meta,App,Retargeting - Carousel,yes
+KO-10779,2026-11-19,57.97,organic,Web shop,,no
+KO-10780,2026-11-19,90.66,organic,Web shop,,no
+KO-10781,2026-11-19,49.16,organic,App,,yes
+KO-10782,2026-11-19,55.02,organic,Web shop,,no
+KO-10783,2026-11-19,89.32,direct,Web shop,,no
+KO-10784,2026-11-19,62.70,direct,App,,no
+KO-10785,2026-11-19,47.23,direct,Web shop,,yes
+KO-10786,2026-11-19,73.15,email,Web shop,,yes
+KO-10787,2026-11-19,66.65,email,Web shop,,no
+KO-10788,2026-11-19,48.12,email,Web shop,,no
+KO-10789,2026-11-19,73.64,email,App,,no
+KO-10790,2026-11-20,83.31,google,Web shop,Search - Brand,yes
+KO-10791,2026-11-20,92.11,google,Web shop,Search - Brand,no
+KO-10792,2026-11-20,85.80,google,Web shop,Search - Brand,no
+KO-10793,2026-11-20,67.89,google,Web shop,Search - Brand,no
+KO-10794,2026-11-20,101.73,google,Web shop,Search - Hiking boots,yes
+KO-10795,2026-11-20,85.88,google,Web shop,Search - Hiking boots,yes
+KO-10796,2026-11-20,34.58,meta,Web shop,Prospecting - Video,no
+KO-10797,2026-11-20,54.83,meta,App,Retargeting - Carousel,no
+KO-10798,2026-11-20,45.63,meta,App,Retargeting - Carousel,yes
+KO-10799,2026-11-20,60.18,meta,App,Retargeting - Carousel,no
+KO-10800,2026-11-20,87.41,meta,App,Retargeting - Carousel,no
+KO-10801,2026-11-20,83.72,organic,App,,yes
+KO-10802,2026-11-20,66.17,organic,Web shop,,yes
+KO-10803,2026-11-20,60.53,organic,App,,no
+KO-10804,2026-11-20,71.15,direct,App,,yes
+KO-10805,2026-11-20,75.67,direct,App,,yes
+KO-10806,2026-11-20,89.43,direct,Web shop,,no
+KO-10807,2026-11-20,86.67,email,Web shop,,no
+KO-10808,2026-11-20,66.18,email,Web shop,,no
+KO-10809,2026-11-20,57.30,email,App,,yes
+KO-10810,2026-11-21,96.89,google,App,Search - Brand,no
+KO-10811,2026-11-21,64.87,google,Web shop,Search - Brand,no
+KO-10812,2026-11-21,115.63,google,Web shop,Search - Brand,no
+KO-10813,2026-11-21,79.46,google,App,Search - Brand,no
+KO-10814,2026-11-21,70.91,google,Web shop,Search - Brand,yes
+KO-10815,2026-11-21,107.05,google,Web shop,Search - Brand,no
+KO-10816,2026-11-21,125.19,google,Web shop,Search - Hiking boots,yes
+KO-10817,2026-11-21,57.78,meta,Web shop,Prospecting - Video,yes
+KO-10818,2026-11-21,69.29,meta,App,Prospecting - Video,yes
+KO-10819,2026-11-21,116.59,meta,App,Retargeting - Carousel,no
+KO-10820,2026-11-21,40.87,meta,Web shop,Retargeting - Carousel,no
+KO-10821,2026-11-21,60.86,meta,App,Retargeting - Carousel,no
+KO-10822,2026-11-21,130.41,meta,App,Retargeting - Carousel,no
+KO-10823,2026-11-21,91.97,organic,App,,no
+KO-10824,2026-11-21,57.97,organic,Web shop,,yes
+KO-10825,2026-11-21,88.96,organic,Web shop,,no
+KO-10826,2026-11-21,95.79,organic,Web shop,,no
+KO-10827,2026-11-21,78.93,organic,App,,no
+KO-10828,2026-11-21,63.48,organic,Web shop,,no
+KO-10829,2026-11-21,78.67,organic,App,,no
+KO-10830,2026-11-21,68.52,direct,App,,no
+KO-10831,2026-11-21,98.54,direct,App,,yes
+KO-10832,2026-11-21,65.64,direct,App,,no
+KO-10833,2026-11-21,42.69,email,App,,yes
+KO-10834,2026-11-21,70.71,email,App,,no
+KO-10835,2026-11-21,49.63,email,App,,no
+KO-10836,2026-11-22,58.49,google,App,Search - Brand,yes
+KO-10837,2026-11-22,84.42,google,Web shop,Search - Brand,no
+KO-10838,2026-11-22,54.52,google,Web shop,Search - Brand,no
+KO-10839,2026-11-22,84.01,google,Web shop,Search - Brand,no
+KO-10840,2026-11-22,89.32,google,Web shop,Search - Brand,yes
+KO-10841,2026-11-22,43.67,google,Web shop,Search - Brand,yes
+KO-10842,2026-11-22,70.60,google,Web shop,Search - Brand,no
+KO-10843,2026-11-22,29.12,google,Web shop,Search - Brand,no
+KO-10844,2026-11-22,60.67,google,Web shop,Search - Brand,no
+KO-10845,2026-11-22,115.69,google,Web shop,Search - Hiking boots,yes
+KO-10846,2026-11-22,71.82,google,App,Search - Hiking boots,yes
+KO-10847,2026-11-22,74.21,google,Web shop,Performance Max,yes
+KO-10848,2026-11-22,76.58,meta,Web shop,Retargeting - Carousel,no
+KO-10849,2026-11-22,51.81,meta,App,Retargeting - Carousel,no
+KO-10850,2026-11-22,115.49,meta,Web shop,Retargeting - Carousel,no
+KO-10851,2026-11-22,87.99,organic,Web shop,,no
+KO-10852,2026-11-22,47.30,organic,Web shop,,yes
+KO-10853,2026-11-22,70.32,organic,Web shop,,yes
+KO-10854,2026-11-22,70.11,organic,Web shop,,no
+KO-10855,2026-11-22,100.03,organic,App,,yes
+KO-10856,2026-11-22,61.54,organic,Web shop,,yes
+KO-10857,2026-11-22,84.71,organic,Web shop,,yes
+KO-10858,2026-11-22,42.06,direct,Web shop,,yes
+KO-10859,2026-11-22,106.90,direct,Web shop,,no
+KO-10860,2026-11-22,37.48,direct,Web shop,,no
+KO-10861,2026-11-22,79.46,direct,Web shop,,no
+KO-10862,2026-11-22,72.15,email,Web shop,,yes
+KO-10863,2026-11-22,81.08,email,Web shop,,yes
+KO-10864,2026-11-23,94.79,google,Web shop,Search - Brand,no
+KO-10865,2026-11-23,106.27,google,App,Search - Brand,no
+KO-10866,2026-11-23,70.25,google,App,Search - Hiking boots,yes
+KO-10867,2026-11-23,82.80,google,App,Search - Hiking boots,yes
+KO-10868,2026-11-23,92.02,google,Web shop,Search - Hiking boots,no
+KO-10869,2026-11-23,79.27,google,App,Search - Hiking boots,yes
+KO-10870,2026-11-23,76.91,google,Web shop,Performance Max,yes
+KO-10871,2026-11-23,69.84,google,Web shop,Performance Max,no
+KO-10872,2026-11-23,45.43,meta,Web shop,Prospecting - Video,yes
+KO-10873,2026-11-23,63.55,meta,Web shop,Retargeting - Carousel,yes
+KO-10874,2026-11-23,61.23,organic,Web shop,,no
+KO-10875,2026-11-23,48.55,organic,Web shop,,no
+KO-10876,2026-11-23,35.91,organic,App,,yes
+KO-10877,2026-11-23,44.81,organic,Web shop,,yes
+KO-10878,2026-11-23,105.34,organic,Web shop,,no
+KO-10879,2026-11-23,49.62,organic,Web shop,,yes
+KO-10880,2026-11-23,108.95,organic,Web shop,,no
+KO-10881,2026-11-23,85.11,direct,Web shop,,no
+KO-10882,2026-11-23,93.47,direct,App,,no
+KO-10883,2026-11-23,52.05,direct,Web shop,,no
+KO-10884,2026-11-23,54.05,direct,App,,no
+KO-10885,2026-11-23,57.26,email,App,,no
+KO-10886,2026-11-23,74.47,email,App,,no
+KO-10887,2026-11-23,51.87,email,Web shop,,yes
+KO-10888,2026-11-24,76.46,google,App,Search - Brand,yes
+KO-10889,2026-11-24,77.26,google,Web shop,Search - Brand,yes
+KO-10890,2026-11-24,99.93,google,Web shop,Search - Brand,yes
+KO-10891,2026-11-24,92.24,google,Web shop,Search - Brand,yes
+KO-10892,2026-11-24,111.62,google,Web shop,Search - Hiking boots,no
+KO-10893,2026-11-24,87.06,google,Web shop,Search - Hiking boots,yes
+KO-10894,2026-11-24,69.62,google,Web shop,Performance Max,yes
+KO-10895,2026-11-24,65.08,meta,Web shop,Prospecting - Video,yes
+KO-10896,2026-11-24,82.14,organic,Web shop,,no
+KO-10897,2026-11-24,63.50,organic,Web shop,,no
+KO-10898,2026-11-24,39.68,organic,App,,no
+KO-10899,2026-11-24,65.32,direct,App,,no
+KO-10900,2026-11-24,55.37,direct,App,,yes
+KO-10901,2026-11-24,71.15,direct,Web shop,,yes
+KO-10902,2026-11-24,77.33,direct,App,,no
+KO-10903,2026-11-24,112.65,email,Web shop,,no
+KO-10904,2026-11-25,81.42,google,App,Search - Brand,no
+KO-10905,2026-11-25,95.39,google,App,Search - Brand,no
+KO-10906,2026-11-25,121.51,google,Web shop,Search - Brand,yes
+KO-10907,2026-11-25,71.18,google,Web shop,Search - Brand,no
+KO-10908,2026-11-25,78.38,google,Web shop,Search - Hiking boots,yes
+KO-10909,2026-11-25,77.93,google,Web shop,Search - Hiking boots,no
+KO-10910,2026-11-25,68.34,google,Web shop,Performance Max,yes
+KO-10911,2026-11-25,92.57,meta,App,Retargeting - Carousel,no
+KO-10912,2026-11-25,93.08,organic,Web shop,,no
+KO-10913,2026-11-25,84.70,organic,Web shop,,yes
+KO-10914,2026-11-25,49.28,organic,App,,no
+KO-10915,2026-11-25,75.79,organic,Web shop,,no
+KO-10916,2026-11-25,61.57,organic,App,,no
+KO-10917,2026-11-25,68.67,organic,Web shop,,no
+KO-10918,2026-11-25,56.05,organic,Web shop,,yes
+KO-10919,2026-11-25,71.86,direct,App,,no
+KO-10920,2026-11-25,104.37,direct,Web shop,,no
+KO-10921,2026-11-25,46.02,email,Web shop,,no
+KO-10922,2026-11-25,78.30,email,Web shop,,no
+KO-10923,2026-11-25,67.50,email,Web shop,,no
+KO-10924,2026-11-25,114.64,email,App,,no
+KO-10925,2026-11-26,76.39,google,App,Search - Brand,no
+KO-10926,2026-11-26,59.42,google,Web shop,Search - Brand,no
+KO-10927,2026-11-26,79.34,google,App,Search - Brand,no
+KO-10928,2026-11-26,42.22,google,Web shop,Performance Max,yes
+KO-10929,2026-11-26,42.56,organic,App,,yes
+KO-10930,2026-11-26,53.97,organic,Web shop,,yes
+KO-10931,2026-11-26,61.84,organic,Web shop,,yes
+KO-10932,2026-11-26,78.12,direct,App,,no
+KO-10933,2026-11-26,80.98,direct,Web shop,,no
+KO-10934,2026-11-26,19.90,email,Web shop,,yes
+KO-10935,2026-11-26,101.13,email,Web shop,,no
+KO-10936,2026-11-26,58.03,email,Web shop,,yes
+KO-10937,2026-11-27,61.24,google,App,Search - Brand,no
+KO-10938,2026-11-27,94.85,google,Web shop,Search - Brand,no
+KO-10939,2026-11-27,85.32,google,Web shop,Search - Brand,no
+KO-10940,2026-11-27,21.91,google,App,Search - Brand,yes
+KO-10941,2026-11-27,81.89,google,App,Performance Max,yes
+KO-10942,2026-11-27,77.76,meta,App,Retargeting - Carousel,no
+KO-10943,2026-11-27,113.70,organic,Web shop,,no
+KO-10944,2026-11-27,39.23,organic,Web shop,,no
+KO-10945,2026-11-27,116.69,organic,App,,no
+KO-10946,2026-11-27,32.90,organic,Web shop,,yes
+KO-10947,2026-11-27,83.18,organic,Web shop,,no
+KO-10948,2026-11-27,84.67,organic,Web shop,,yes
+KO-10949,2026-11-27,107.35,organic,App,,no
+KO-10950,2026-11-27,70.42,direct,Web shop,,no
+KO-10951,2026-11-27,58.45,direct,Web shop,,no
+KO-10952,2026-11-27,100.47,direct,App,,yes
+KO-10953,2026-11-27,43.38,email,Web shop,,yes
+KO-10954,2026-11-27,50.42,email,Web shop,,no
+KO-10955,2026-11-27,61.42,email,Web shop,,no
+KO-10956,2026-11-27,78.01,email,App,,yes
+KO-10957,2026-11-28,73.77,google,Web shop,Search - Brand,yes
+KO-10958,2026-11-28,64.87,google,Web shop,Search - Brand,no
+KO-10959,2026-11-28,113.31,google,Web shop,Search - Brand,yes
+KO-10960,2026-11-28,74.95,google,Web shop,Search - Brand,yes
+KO-10961,2026-11-28,91.13,google,Web shop,Search - Brand,no
+KO-10962,2026-11-28,83.34,google,Web shop,Search - Brand,no
+KO-10963,2026-11-28,95.45,google,Web shop,Search - Brand,no
+KO-10964,2026-11-28,176.95,google,App,Search - Hiking boots,yes
+KO-10965,2026-11-28,88.74,google,App,Search - Hiking boots,yes
+KO-10966,2026-11-28,67.72,meta,Web shop,Retargeting - Carousel,no
+KO-10967,2026-11-28,69.95,meta,App,Retargeting - Carousel,yes
+KO-10968,2026-11-28,50.45,meta,Web shop,Retargeting - Carousel,no
+KO-10969,2026-11-28,66.98,organic,App,,no
+KO-10970,2026-11-28,86.79,organic,App,,no
+KO-10971,2026-11-28,76.23,organic,Web shop,,no
+KO-10972,2026-11-28,59.14,organic,App,,no
+KO-10973,2026-11-28,69.94,organic,Web shop,,no
+KO-10974,2026-11-28,67.48,direct,Web shop,,no
+KO-10975,2026-11-28,80.45,direct,Web shop,,yes
+KO-10976,2026-11-28,72.76,email,Web shop,,no
+KO-10977,2026-11-29,83.35,google,Web shop,Search - Brand,yes
+KO-10978,2026-11-29,106.82,google,Web shop,Search - Brand,no
+KO-10979,2026-11-29,93.98,google,Web shop,Search - Brand,yes
+KO-10980,2026-11-29,90.93,google,Web shop,Search - Brand,yes
+KO-10981,2026-11-29,125.82,google,Web shop,Search - Brand,no
+KO-10982,2026-11-29,75.32,google,App,Search - Brand,yes
+KO-10983,2026-11-29,79.08,google,Web shop,Search - Brand,yes
+KO-10984,2026-11-29,108.55,google,Web shop,Search - Brand,yes
+KO-10985,2026-11-29,86.28,google,Web shop,Search - Hiking boots,yes
+KO-10986,2026-11-29,87.57,google,Web shop,Search - Hiking boots,yes
+KO-10987,2026-11-29,57.12,meta,App,Prospecting - Video,no
+KO-10988,2026-11-29,59.51,organic,App,,no
+KO-10989,2026-11-29,78.15,organic,Web shop,,no
+KO-10990,2026-11-29,53.13,organic,App,,no
+KO-10991,2026-11-29,39.95,organic,Web shop,,no
+KO-10992,2026-11-29,73.82,organic,Web shop,,yes
+KO-10993,2026-11-29,71.55,organic,App,,no
+KO-10994,2026-11-29,86.40,organic,Web shop,,no
+KO-10995,2026-11-29,59.96,direct,Web shop,,no
+KO-10996,2026-11-29,73.63,direct,App,,no
+KO-10997,2026-11-29,42.38,direct,Web shop,,no
+KO-10998,2026-11-29,50.74,email,App,,no
+KO-10999,2026-11-30,73.46,google,Web shop,Search - Brand,no
+KO-11000,2026-11-30,74.52,google,Web shop,Search - Brand,no
+KO-11001,2026-11-30,64.21,google,App,Search - Brand,no
+KO-11002,2026-11-30,54.01,google,App,Search - Brand,no
+KO-11003,2026-11-30,19.90,google,App,Search - Brand,no
+KO-11004,2026-11-30,65.10,google,Web shop,Search - Brand,no
+KO-11005,2026-11-30,46.15,google,Web shop,Search - Brand,no
+KO-11006,2026-11-30,67.78,google,App,Search - Hiking boots,yes
+KO-11007,2026-11-30,128.98,google,Web shop,Search - Hiking boots,yes
+KO-11008,2026-11-30,75.74,google,Web shop,Performance Max,yes
+KO-11009,2026-11-30,61.30,meta,App,Prospecting - Video,no
+KO-11010,2026-11-30,68.53,meta,App,Retargeting - Carousel,yes
+KO-11011,2026-11-30,84.90,organic,App,,yes
+KO-11012,2026-11-30,98.22,organic,App,,no
+KO-11013,2026-11-30,64.87,organic,Web shop,,no
+KO-11014,2026-11-30,85.21,organic,App,,yes
+KO-11015,2026-11-30,101.42,direct,App,,yes
+KO-11016,2026-11-30,58.40,direct,App,,yes
+KO-11017,2026-11-30,71.47,direct,Web shop,,no
+KO-11018,2026-11-30,83.87,direct,Web shop,,no
+KO-11019,2026-11-30,50.07,direct,Web shop,,yes
+KO-11020,2026-11-30,98.03,email,Web shop,,no
+KO-11021,2026-11-30,61.75,email,Web shop,,yes
+KO-11022,2026-11-30,45.35,email,Web shop,,yes

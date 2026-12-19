@@ -1,0 +1,50 @@
+# Ad results vs real sales
+
+A small browser tool that compares the purchases reported by Google Ads and Meta Ads with the orders a web shop actually recorded.
+
+**Live page:** https://sabina-sirco.github.io/ad-results-vs-sales/
+
+## Why I built it
+
+In my work with paid campaigns for an online shop, the numbers in Google Ads and Meta never matched the sales in the shop's own system. Both platforms often claim the same order, and each uses its own attribution rules. I always check platform reports against real sales before moving budget, and I wanted a quick way to do that without building a new spreadsheet every month.
+
+## What it shows
+
+- Reported purchases next to real orders from the web shop and app, for each channel and campaign
+- How much each platform over-reports, in percent
+- Real ROAS (real revenue divided by spend) next to the ROAS the platform reports
+- Cost per order and cost per new customer
+- A week-by-week view of reported vs real purchases
+- Budget advice per campaign (raise, keep or cut), based on real ROAS against a target you set
+- An editable budget plan that shows expected real orders, revenue and ROAS for the new budgets
+- Real sales split by web shop and mobile app, and by new and returning customers, for every source (paid, email, organic, direct)
+- Clicks per real order and real conversion rate for each campaign, with a note on campaigns that get many clicks but few orders
+
+## How to use it
+
+1. Open the live page. It loads sample data first.
+2. Export your campaign data from Google Ads and Meta Ads Manager as CSV, with one row per day and campaign.
+3. Export your orders from the web shop (and mobile app, if you have one) with date, revenue, source (UTM source) and, if you have them, platform (web shop or app), campaign and new customer.
+4. Choose the files and click **Compare my files**.
+
+All calculations run in the browser. No data is uploaded or stored anywhere.
+
+Column names are matched loosely (for example "Cost", "Spend" or "Amount spent" all work), and both `1,234.56` and `1.234,56` number formats are read. The sample files in `sample-data/` show the expected format.
+
+## Sample data
+
+The sample data is made up. It describes a fictional online outdoor gear shop in November 2026, with three Google Ads campaigns, two Meta campaigns and about 620 orders from the web shop and app. It is not based on any real company's data.
+
+## Limits
+
+- Orders are matched to a channel by the source field in the shop's data, so the result is only as good as the UTM tagging.
+- The tool compares orders within the days covered by the ad exports. It does not model attribution windows or view-through conversions.
+- It reads EUR values as they are and does not convert currencies.
+
+## Built with
+
+Plain HTML, CSS and JavaScript, no frameworks. I wrote it with help from Claude (AI) and checked the totals against the raw sample files. Hosted on GitHub Pages.
+
+---
+
+Sabina Sirćo · [LinkedIn](https://www.linkedin.com/in/sabina-sirco/)

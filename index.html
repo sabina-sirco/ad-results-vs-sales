@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad results vs real sales</title>
+<meta name="claude:search" content="A browser tool that compares the purchases Google Ads and Meta Ads report with the orders a web shop actually recorded. You upload CSV exports or load sample data and see reported versus real purchases, real return on ad spend and cost per new customer, by channel, campaign and week. It also suggests where to move budget, splits real sales by web shop and app and by new and returning customers, and shows clicks per real order. Laid out like a clean data sheet with a blue title strip, bar comparisons and tables.">
+<meta name="description" content="Compare what Google Ads and Meta report with the orders your shop actually recorded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#e8ebf5);--mute:light-dark(#5a5f6e,#9aa1b5);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcf0,#252d48);--blue:#1240e0;--blue2:light-dark(#1240e0,#5b7fff);--real:light-dark(#0b0b0f,#e8ebf5);--warn:light-dark(#b4231a,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig b{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+a{color:var(--blue2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--blue);color:#fff;padding:22px 0}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+header h1{font-size:clamp(26px,4vw,40px)}
+header p{margin:0;opacity:.9;font-size:15px}
+header a{color:#fff}
+.lead{padding:28px 0 8px}
+.lead h2{font-size:clamp(26px,3.6vw,44px);max-width:22ch}
+.lead p{color:var(--mute);max-width:68ch;margin:10px 0 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+.how div{background:var(--zone);padding:14px 16px}
+.how b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:17px}
+.how span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.how .res{background:var(--blue);color:#fff}.how .res span{color:#fff;opacity:.9}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}
+.ctl label{font-weight:600;font-size:14px}
+input[type=number]{font:16px Inter,sans-serif;width:6.5em;min-height:44px;padding:0 10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number]:focus-visible{outline:2px solid var(--blue2);outline-offset:1px}
+td input[type=number]{width:7.5em;min-height:38px;text-align:right}
+.adv{display:inline-block;padding:2px 10px;font-size:13px;font-weight:600}
+.adv.up{background:var(--blue);color:#fff}.adv.keep{background:var(--zone);color:var(--ink)}.adv.down{background:var(--warn);color:#fff}.adv.few{color:var(--mute);border:1px solid var(--line)}
+td.why{white-space:normal;text-align:left;color:var(--mute);font-size:13px;min-width:16em}
+.stk .row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;font-size:14px}
+.stk .row>b{font-weight:600}
+.sb{display:flex;height:24px;font-size:12px;font-weight:600}
+.sb i{display:flex;align-items:center;padding-left:6px;font-style:normal;color:#fff;overflow:hidden;white-space:nowrap}
+.sb .a{background:var(--blue2)}.sb .b{background:var(--real);color:var(--bg)}.sb .n{background:#0a8f6a}.sb .o{background:var(--line);color:var(--ink)}
+.key i.n{background:#0a8f6a}.key i.o{background:var(--line)}
+.flag{color:var(--warn);font-weight:600;white-space:normal;text-align:left;font-size:13px;min-width:16em}
+.crbar{display:inline-block;height:10px;background:var(--blue2);vertical-align:middle;margin-right:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+.fig{background:var(--bg);padding:16px}
+.fig span{display:block;color:var(--mute);font-size:14px}
+.fig b{display:block;font-size:32px;margin-top:4px}
+.fig small{color:var(--mute);font-size:13px}
+.fig.hi b{color:var(--blue2)}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section>h3,.wrap>h3{font-size:22px;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.panel{background:var(--zone);padding:18px}
+.bars .row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 12px;align-items:center;margin-bottom:14px}
+.bars .lab{font-weight:600;font-size:15px}
+.bars .lab small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bar{height:18px;display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.bar i{display:block;height:100%;background:var(--blue2)}
+.bar.r i{background:var(--real)}
+.key{display:flex;gap:18px;font-size:13px;color:var(--mute);margin-bottom:12px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--blue2)}
+.key i.r{background:var(--real)}
+.weeks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:200px;border-bottom:1px solid var(--line)}
+.wk{display:flex;gap:3px;align-items:end;height:100%;justify-content:center}
+.wk i{display:block;width:min(22px,40%);background:var(--blue2)}
+.wk i.r{background:var(--real)}
+.wkl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;font-size:13px;color:var(--mute);vertical-align:bottom;white-space:normal}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:var(--zone)}
+tfoot td{font-weight:600;border-bottom:0}
+.over{color:var(--warn);font-weight:600}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.drop{border:1.5px dashed var(--line);background:var(--bg);padding:14px;display:block;cursor:pointer}
+.drop:focus-within{outline:2px solid var(--blue2);outline-offset:2px}
+.drop b{display:block}
+.drop small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px}
+.drop input{font:inherit;font-size:14px;width:100%}
+.drop .st{font-size:13px;margin-top:8px;color:var(--mute)}
+.drop .st.ok{color:var(--blue2)}.drop .st.err{color:var(--warn)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.notes{columns:2 320px;column-gap:32px;color:var(--mute);font-size:15px}
+.notes p{margin:0 0 12px;break-inside:avoid}
+.notes b{color:var(--ink)}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.tag{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.bars .row{grid-template-columns:minmax(0,1fr)}.fig b{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Ad results vs real sales</h1>
+  <p>A small tool by <a href="https://www.linkedin.com/in/sabina-sirco/">Sabina Sirćo</a></p>
+</div></header>
+
+<main class="wrap">
+  <div class="lead">
+    <h2 id="headline">Loading sample data…</h2>
+    <p id="intro">Ad platforms count purchases in their own way, and their numbers usually add up to more sales than the shop actually made. This page puts the platform reports next to the real order list from the web shop and mobile app, so budget decisions can be based on real orders.</p>
+    <p class="tag" id="srcnote"></p>
+  </div>
+
+  <div class="how">
+    <div><b>1. Google Ads export</b><span>Spend, clicks and the purchases Google says its ads brought.</span></div>
+    <div><b>2. Meta Ads export</b><span>Spend, clicks and the purchases Meta says its ads brought.</span></div>
+    <div><b>3. Shop orders</b><span>Every order from the web shop or mobile app, with the source it came from (Google, Meta, email, organic, direct). These are the real sales.</span></div>
+    <div class="res"><b>Result</b><span>The tool matches 1 and 2 against 3, by channel, campaign and week.</span></div>
+  </div>
+
+  <div class="figs" id="figs"></div>
+
+  <section>
+    <div class="grid2">
+      <div>
+        <h3>Purchases by channel</h3>
+        <p class="sub">What each platform reported, against orders the web shop and app recorded with that channel as the source.</p>
+        <div class="key"><span><i></i>Reported by platform</span><span><i class="r"></i>Real orders in the web shop and app</span></div>
+        <div class="bars" id="chbars"></div>
+      </div>
+      <div>
+        <h3>Week by week</h3>
+        <p class="sub">Google Ads and Meta together. Weeks start on Monday.</p>
+        <div class="key"><span><i></i>Reported</span><span><i class="r"></i>Real</span></div>
+        <div class="weeks" id="weeks"></div>
+        <div class="wkl" id="wkl"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Channels</h3>
+    <p class="sub">Real ROAS is real revenue divided by spend. Cost per new customer counts only orders marked as a first purchase.</p>
+    <div class="scroll"><table id="chtable"></table></div>
+  </section>
+
+  <section>
+    <h3>Campaigns</h3>
+    <p class="sub">Matched by campaign name between the ad export and the shop's order list. Sorted by spend.</p>
+    <div class="scroll"><table id="cptable"></table></div>
+  </section>
+
+  <section id="plan">
+    <h3>Where to move budget</h3>
+    <p class="sub">Each campaign is judged by its real ROAS, from orders in the web shop and app, not by what the platform reports. Set the real ROAS your margins need. The new budgets are filled in from the advice and you can change any of them.</p>
+    <div class="ctl">
+      <label for="target">Target real ROAS</label>
+      <input id="target" type="number" min="0.5" step="0.1" value="3">
+      <label for="minord">Minimum orders to judge</label>
+      <input id="minord" type="number" min="1" step="1" value="15">
+      <button class="ghost" id="resetplan">Reset budgets to advice</button>
+    </div>
+    <div class="scroll"><table id="plantable"></table></div>
+    <div class="figs" id="planfigs"></div>
+    <p class="tag">The forecast assumes each campaign keeps its current real cost per order and order value. In practice, results usually get weaker as a budget grows, so treat bigger increases as a test, not a promise. Brand search campaigns are also limited by how many people search for the brand name, so more budget there may not bring more orders.</p>
+  </section>
+
+  <section id="who">
+    <h3>Who buys, and where</h3>
+    <p class="sub">All real orders in the period, by the source the shop recorded. This shows which channels bring new customers, and whether people buy in the web shop or the mobile app.</p>
+    <div class="grid2">
+      <div>
+        <div class="key"><span><i></i>Web shop</span><span><i class="r"></i>App</span></div>
+        <div class="stk" id="platbars"></div>
+      </div>
+      <div>
+        <div class="key"><span><i class="n"></i>New customers</span><span><i class="o"></i>Returning</span></div>
+        <div class="stk" id="newbars"></div>
+      </div>
+    </div>
+    <div class="scroll" style="margin-top:20px"><table id="srctable"></table></div>
+  </section>
+
+  <section id="funnel">
+    <h3>From click to real order</h3>
+    <p class="sub">How many clicks each campaign needed for one real order. Campaigns that get a lot of clicks but few orders usually point to a problem after the click: the wrong audience, a weak landing page or a slow checkout. Checking those pages in a tool like Microsoft Clarity is a good next step.</p>
+    <div class="scroll"><table id="funtable"></table></div>
+  </section>
+
+  <section>
+    <h3>Use your own data</h3>
+    <p class="sub">Choose up to three CSV files. Everything is calculated in your browser and nothing is uploaded anywhere. Column names are matched loosely, so standard exports usually work as they are. You can also download the sample files to see the expected format: <a href="sample-data/google-ads.csv">Google Ads</a>, <a href="sample-data/meta-ads.csv">Meta</a>, <a href="sample-data/shop-orders.csv">shop orders</a>.</p>
+    <div class="panel">
+      <div class="inputs">
+        <label class="drop"><b>Google Ads export</b><small>Day, Campaign, Cost, Clicks, Conversions, Conv. value</small><input type="file" id="f-google" accept=".csv,text/csv"><div class="st" id="s-google"></div></label>
+        <label class="drop"><b>Meta Ads export</b><small>Day, Campaign name, Amount spent, Link clicks, Purchases, Purchases conversion value</small><input type="file" id="f-meta" accept=".csv,text/csv"><div class="st" id="s-meta"></div></label>
+        <label class="drop"><b>Shop orders (web shop and app)</b><small>Order ID, Date, Revenue, Source, Platform (web shop or app), Campaign, New customer</small><input type="file" id="f-orders" accept=".csv,text/csv"><div class="st" id="s-orders"></div></label>
+      </div>
+      <div class="btns">
+        <button id="run">Compare my files</button>
+        <button class="ghost" id="sample">Back to sample data</button>
+        <span class="tag" id="msg"></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Why the numbers differ</h3>
+    <div class="notes">
+      <p><b>Different attribution rules.</b> Meta counts a purchase within 7 days of a click or 1 day of a view by default. Google Ads uses its own window and model. The shop usually records the last source before the order.</p>
+      <p><b>Both platforms claim the same sale.</b> A customer who saw a Meta ad and later clicked a Google ad can be counted once by each platform, but there is only one order.</p>
+      <p><b>Modelled conversions.</b> When cookies are declined, platforms estimate some conversions. These appear in reports but cannot be matched to a single order.</p>
+      <p><b>What the shop misses.</b> The shop's source field depends on UTM tags. Missing tags push paid orders into "direct", so check tagging before trusting either side completely.</p>
+      <p><b>How to use the result.</b> The gap per channel is more useful than the exact numbers. If one channel's reports are much further from reality than another's, its reported ROAS should not be compared directly with the others when moving budget.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  Sample data is made up: a fictional online outdoor gear shop, November 2026, in euros. Built with plain HTML and JavaScript and published on GitHub Pages.
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => isFinite(n) ? '€' + n.toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '–';
+const eur0 = n => isFinite(n) ? '€' + Math.round(n).toLocaleString('en-GB') : '–';
+const num = (n, d = 0) => isFinite(n) ? n.toLocaleString('en-GB', {maximumFractionDigits: d}) : '–';
+const x2 = n => isFinite(n) && n > 0 ? n.toFixed(2) + '×' : '–';
+const pct = n => isFinite(n) ? (n > 0 ? '+' : '') + Math.round(n * 100) + '%' : '–';
+
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const delim = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === delim) { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(v => v.trim() !== ''));
+}
+
+function toNum(v) {
+  if (v == null) return 0;
+  let s = String(v).replace(/[^\d.,\-]/g, '');
+  if (!s) return 0;
+  const lc = s.lastIndexOf(','), ld = s.lastIndexOf('.');
+  if (lc > -1 && ld > -1) s = lc > ld ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  else if (lc > -1) s = /,\d{1,2}$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  const n = parseFloat(s); return isFinite(n) ? n : 0;
+}
+
+function toDate(v) {
+  v = String(v || '').trim(); let m;
+  if (m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return new Date(+m[1], m[2] - 1, +m[3]);
+  if (m = v.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/)) return new Date(+m[3], m[2] - 1, +m[1]);
+  const d = new Date(v); return isNaN(d) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const monday = d => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+
+const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+function pick(header, names) {
+  const h = header.map(norm);
+  for (const n of names) { const i = h.indexOf(norm(n)); if (i > -1) return i; }
+  for (const n of names) { const i = h.findIndex(x => x.startsWith(norm(n))); if (i > -1) return i; }
+  return -1;
+}
+
+const COLS = {
+  google: {date: ['Day', 'Date'], campaign: ['Campaign', 'Campaign name'], spend: ['Cost', 'Spend', 'Amount spent'], clicks: ['Clicks'], conv: ['Conversions', 'All conv.', 'Purchases'], value: ['Conv. value', 'Conversion value', 'Total conv. value']},
+  meta: {date: ['Day', 'Reporting starts', 'Date'], campaign: ['Campaign name', 'Campaign'], spend: ['Amount spent (EUR)', 'Amount spent', 'Spend', 'Cost'], clicks: ['Link clicks', 'Clicks (all)', 'Clicks'], conv: ['Purchases', 'Website purchases', 'Results'], value: ['Purchases conversion value', 'Website purchases conversion value', 'Purchase conversion value', 'Conversion value']},
+  orders: {id: ['Order ID', 'Order', 'ID', 'Order number'], date: ['Date', 'Order date', 'Created at', 'Day'], revenue: ['Revenue (EUR)', 'Revenue', 'Total', 'Order total', 'Amount'], source: ['Source', 'UTM source', 'Channel', 'utm_source'], campaign: ['Campaign', 'UTM campaign', 'utm_campaign'], platform: ['Platform', 'Device', 'Store', 'Sales channel', 'Shop'], isNew: ['New customer', 'First order', 'New']}
+};
+const REQUIRED = {google: ['date', 'spend', 'conv'], meta: ['date', 'spend', 'conv'], orders: ['date', 'revenue', 'source']};
+
+function readTable(kind, text) {
+  const rows = parseCSV(text);
+  // ad exports sometimes have title lines above the header: find the first row that has the required columns
+  let hi = rows.findIndex(r => REQUIRED[kind].every(k => pick(r, COLS[kind][k]) > -1));
+  if (hi < 0) throw new Error('Could not find the columns ' + REQUIRED[kind].map(k => COLS[kind][k][0]).join(', '));
+  const idx = {}; for (const k in COLS[kind]) idx[k] = pick(rows[hi], COLS[kind][k]);
+  const out = [];
+  for (const r of rows.slice(hi + 1)) {
+    const d = toDate(r[idx.date]); if (!d) continue; // skips total rows
+    const o = {date: d};
+    for (const k in idx) if (k !== 'date') o[k] = idx[k] > -1 ? (r[idx[k]] ?? '').trim() : '';
+    out.push(o);
+  }
+  if (!out.length) throw new Error('No dated rows found');
+  return out;
+}
+
+function channelOf(src) {
+  const s = norm(src);
+  if (/google|adwords|gads|cpc/.test(s)) return 'google';
+  if (/meta|facebook|instagram|^fb|^ig/.test(s)) return 'meta';
+  return 'other';
+}
+const NAMES = {google: 'Google Ads', meta: 'Meta Ads'};
+function srcLabel(src) {
+  const c = channelOf(src); if (c !== 'other') return NAMES[c];
+  const s = String(src || '').trim().toLowerCase(); if (!s || s === '(none)' || s === '(direct)') return 'Direct';
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function analyse(data) {
+  const ads = [];
+  for (const ch of ['google', 'meta']) for (const r of data[ch] || [])
+    ads.push({ch, date: r.date, campaign: r.campaign || '(no name)', spend: toNum(r.spend), clicks: toNum(r.clicks), conv: toNum(r.conv), value: toNum(r.value)});
+  const orders = (data.orders || []).map(r => ({date: r.date, rev: toNum(r.revenue), ch: channelOf(r.source), src: srcLabel(r.source), plat: r.platform ? (/app|ios|android|mobile/i.test(r.platform) ? 'app' : 'web') : '', campaign: r.campaign || '', isNew: /^(y|yes|true|1|da|new)$/i.test(r.isNew)}));
+  // compare only the days covered by the ad data
+  const days = new Set(ads.map(a => key(a.date)));
+  const inRange = orders.filter(o => days.has(key(o.date)));
+  const blank = () => ({spend: 0, clicks: 0, conv: 0, value: 0, orders: 0, rev: 0, newc: 0});
+  const add = (m, k, f) => { m[k] = m[k] || blank(); f(m[k]); };
+  const byCh = {}, byCp = {}, byWk = {}, tot = blank();
+  for (const a of ads) {
+    const f = t => { t.spend += a.spend; t.clicks += a.clicks; t.conv += a.conv; t.value += a.value; };
+    add(byCh, a.ch, f); add(byCp, a.ch + '|' + a.campaign.toLowerCase(), t => { f(t); t.name = a.campaign; t.ch = a.ch; }); add(byWk, key(monday(a.date)), f); f(tot);
+  }
+  let allRev = 0; const bySrc = {};
+  for (const o of inRange) {
+    allRev += o.rev;
+    const S = bySrc[o.src] = bySrc[o.src] || {orders: 0, rev: 0, web: 0, app: 0, newc: 0, newRev: 0, ch: o.ch};
+    S.orders++; S.rev += o.rev; if (o.plat) S[o.plat]++; if (o.isNew) { S.newc++; S.newRev += o.rev; }
+    if (o.ch === 'other') continue;
+    const f = t => { t.orders++; t.rev += o.rev; if (o.isNew) t.newc++; };
+    add(byCh, o.ch, f); add(byWk, key(monday(o.date)), f); f(tot);
+    if (o.campaign) add(byCp, o.ch + '|' + o.campaign.toLowerCase(), t => { f(t); t.name = t.name || o.campaign; t.ch = o.ch; });
+  }
+  const dates = [...days].sort();
+  return {bySrc, hasPlat: inRange.some(o => o.plat), byCh, byCp, byWk, tot, allRev, allOrders: inRange.length, from: dates[0], to: dates[dates.length - 1], channels: Object.keys(byCh).filter(c => c !== 'other')};
+}
+
+const fmtDay = k => { const [y, m, d] = k.split('-'); return new Date(+y, m - 1, +d).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}); };
+
+function render(R, label) {
+  LAST = R; PLAN = {};
+  const t = R.tot, over = t.orders ? t.conv / t.orders - 1 : NaN;
+  $('headline').textContent = t.orders
+    ? `The ad platforms reported ${num(t.conv)} purchases. The web shop and app recorded ${num(t.orders)}.`
+    : `The ad platforms reported ${num(t.conv)} purchases.`;
+  $('srcnote').textContent = `${label} · ${fmtDay(R.from)} to ${fmtDay(R.to)}`;
+
+  const figs = [
+    ['Ad spend', eur0(t.spend), NAMES[R.channels[0]] && R.channels.map(c => NAMES[c]).join(' and ')],
+    ['Reported purchases', num(t.conv), t.orders ? `${pct(over)} more than real orders` : ''],
+    ['Real orders from ads', num(t.orders), R.allOrders ? `out of ${num(R.allOrders)} orders in total` : ''],
+    ['Real ROAS', x2(t.rev / t.spend), `platforms said ${x2(t.value / t.spend)}`, 1],
+    ['Cost per new customer', eur(t.spend / t.newc), `${num(t.newc)} first-time buyers from ads`]
+  ];
+  $('figs').innerHTML = figs.map(([a, b, c, hi]) => `<div class="fig${hi ? ' hi' : ''}"><span>${a}</span><b>${esc(b)}</b><small>${esc(c || '')}</small></div>`).join('');
+
+  const max = Math.max(1, ...R.channels.flatMap(c => [R.byCh[c].conv, R.byCh[c].orders]));
+  $('chbars').innerHTML = R.channels.map(c => { const v = R.byCh[c]; return `<div class="row"><div class="lab">${NAMES[c]}<small>${v.orders ? pct(v.conv / v.orders - 1) + ' over-reported' : ''}</small></div><div><div class="bar"><i style="width:${v.conv / max * 85}%"></i>${num(v.conv)}</div><div class="bar r"><i style="width:${v.orders / max * 85}%"></i>${num(v.orders)}</div></div></div>`; }).join('');
+
+  const wks = Object.keys(R.byWk).sort(), wmax = Math.max(1, ...wks.flatMap(k => [R.byWk[k].conv, R.byWk[k].orders]));
+  $('weeks').innerHTML = wks.map(k => `<div class="wk" title="Week of ${fmtDay(k)}: ${num(R.byWk[k].conv)} reported, ${num(R.byWk[k].orders)} real"><i style="height:${R.byWk[k].conv / wmax * 100}%"></i><i class="r" style="height:${R.byWk[k].orders / wmax * 100}%"></i></div>`).join('');
+  $('wkl').innerHTML = wks.map(k => { const [y, m, d] = k.split('-'); return `<span>${new Date(+y, m - 1, +d).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})}</span>`; }).join('');
+
+  const head = first => `<thead><tr><th>${first}</th><th>Spend</th><th>Reported purchases</th><th>Real orders</th><th>Over-reported</th><th>Reported ROAS</th><th>Real ROAS</th><th>Cost per order</th><th>Cost per new customer</th></tr></thead>`;
+  const cells = v => { const o = v.orders ? v.conv / v.orders - 1 : NaN; return `<td>${eur(v.spend)}</td><td>${num(v.conv, 1)}</td><td>${num(v.orders)}</td><td class="${o > .25 ? 'over' : ''}">${v.orders ? pct(o) : '–'}</td><td>${x2(v.value / v.spend)}</td><td>${x2(v.rev / v.spend)}</td><td>${eur(v.spend / v.orders)}</td><td>${eur(v.spend / v.newc)}</td>`; };
+  $('chtable').innerHTML = head('Channel') + '<tbody>' + R.channels.map(c => `<tr><td>${NAMES[c]}</td>${cells(R.byCh[c])}</tr>`).join('') + `</tbody><tfoot><tr><td>Total</td>${cells(t)}</tr></tfoot>`;
+  const cps = Object.values(R.byCp).sort((a, b) => b.spend - a.spend);
+  renderPlan(true);
+  renderWho(R);
+  renderFunnel(R);
+  $('cptable').innerHTML = head('Campaign') + '<tbody>' + cps.map(v => `<tr><td>${esc(v.name)} <span class="tag">${NAMES[v.ch]}</span></td>${cells(v)}</tr>`).join('') + '</tbody>';
+}
+
+let LAST = null, PLAN = {};
+const ADV = {up: ['Raise', 1.2], keep: ['Keep', 1], down: ['Cut', 0.7], few: ['Too few orders', 1]};
+function advise(v) {
+  const T = toNum($('target').value) || 3, M = toNum($('minord').value) || 1, roas = v.rev / v.spend;
+  if (v.orders < M) return ['few', `Only ${num(v.orders)} real orders. Wait for more data before changing.`];
+  if (roas >= T * 1.2) return ['up', `Real ROAS ${x2(roas)} is well above the ${T}× target.`];
+  if (roas >= T * 0.8) return ['keep', `Real ROAS ${x2(roas)} is close to the ${T}× target.`];
+  const rep = v.value / v.spend;
+  return ['down', rep >= T ? `The platform reports ${x2(rep)}, but real ROAS is only ${x2(roas)}.` : `Real ROAS ${x2(roas)} is below the ${T}× target.`];
+}
+function renderPlan(reset) {
+  if (!LAST) return;
+  const cps = Object.values(LAST.byCp).filter(v => v.spend > 0).sort((a, b) => b.spend - a.spend);
+  const rows = cps.map(v => { const id = v.ch + '|' + v.name.toLowerCase(), [a, why] = advise(v); if (reset || !(id in PLAN)) PLAN[id] = Math.round(v.spend * ADV[a][1]); return {v, id, a, why}; });
+  $('plantable').innerHTML = '<thead><tr><th>Campaign</th><th>Real ROAS</th><th>Advice</th><th style="text-align:left">Why</th><th>Spend now</th><th>New budget</th><th>Real orders now</th><th>Expected real orders</th><th>Expected revenue</th></tr></thead><tbody>' +
+    rows.map(({v, id, a, why}, i) => `<tr><td>${esc(v.name)} <span class="tag">${NAMES[v.ch]}</span></td><td>${x2(v.rev / v.spend)}</td><td><span class="adv ${a}">${ADV[a][0]}</span></td><td class="why">${esc(why)}</td><td>${eur0(v.spend)}</td><td><input type="number" min="0" step="10" id="nb-${i}" data-id="${esc(id)}" aria-label="New budget for ${esc(v.name)}" value="${PLAN[id]}"></td><td>${num(v.orders)}</td><td id="eo-${i}"></td><td id="er-${i}"></td></tr>`).join('') + '</tbody>';
+  const calc = () => {
+    let s0 = 0, s1 = 0, o0 = 0, o1 = 0, r0 = 0, r1 = 0;
+    rows.forEach(({v, id}, i) => { const nb = PLAN[id], k = nb / v.spend, eo = v.orders * k, er = v.rev * k; $('eo-' + i).textContent = num(eo); $('er-' + i).textContent = eur0(er); s0 += v.spend; s1 += nb; o0 += v.orders; o1 += eo; r0 += v.rev; r1 += er; });
+    const d = (a, b, f) => `${b >= a ? '+' : '−'}${f(Math.abs(b - a))} vs now`;
+    $('planfigs').innerHTML = [['Planned spend', eur0(s1), d(s0, s1, eur0)], ['Expected real orders', num(o1), d(o0, o1, num)], ['Expected revenue', eur0(r1), d(r0, r1, eur0)], ['Expected real ROAS', x2(r1 / s1), `now ${x2(r0 / s0)}`, 1]]
+      .map(([a, b, c, hi]) => `<div class="fig${hi ? ' hi' : ''}"><span>${a}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
+  };
+  rows.forEach((r, i) => $('nb-' + i).addEventListener('input', e => { PLAN[r.id] = Math.max(0, toNum(e.target.value)); calc(); }));
+  calc();
+}
+$('target').addEventListener('input', () => renderPlan(true));
+$('minord').addEventListener('input', () => renderPlan(true));
+$('resetplan').addEventListener('click', () => renderPlan(true));
+
+function renderWho(R) {
+  const src = Object.entries(R.bySrc).sort((a, b) => b[1].orders - a[1].orders);
+  $('who').hidden = !src.length; if (!src.length) return;
+  const seg = (a, b, ca, cb) => { const t = a + b || 1, pa = Math.round(a / t * 100); return `<div class="sb"><i class="${ca}" style="width:${pa}%">${pa >= 12 ? pa + '%' : ''}</i><i class="${cb}" style="width:${100 - pa}%">${100 - pa >= 12 ? (100 - pa) + '%' : ''}</i></div>`; };
+  $('platbars').parentElement.hidden = !R.hasPlat;
+  $('platbars').innerHTML = src.map(([k, v]) => `<div class="row"><b>${esc(k)}</b>${seg(v.web, v.app, 'a', 'b')}</div>`).join('');
+  $('newbars').innerHTML = src.map(([k, v]) => `<div class="row"><b>${esc(k)}</b>${seg(v.newc, v.orders - v.newc, 'n', 'o')}</div>`).join('');
+  const tot = src.reduce((t, [, v]) => { for (const f in t) t[f] += v[f]; return t; }, {orders: 0, rev: 0, web: 0, app: 0, newc: 0, newRev: 0});
+  const row = (v, paid) => `<td>${num(v.orders)}</td><td>${eur0(v.rev)}</td><td>${eur(v.rev / v.orders)}</td>${R.hasPlat ? `<td>${num(v.web)}</td><td>${num(v.app)}</td>` : ''}<td>${num(v.newc)}</td><td>${Math.round(v.newc / v.orders * 100)}%</td><td>${paid ? eur(paid.spend / v.newc) : '–'}</td>`;
+  $('srctable').innerHTML = `<thead><tr><th>Source</th><th>Orders</th><th>Revenue</th><th>Average order</th>${R.hasPlat ? '<th>Web shop</th><th>App</th>' : ''}<th>New customers</th><th>New share</th><th>Ad cost per new customer</th></tr></thead><tbody>` +
+    src.map(([k, v]) => `<tr><td>${esc(k)}</td>${row(v, v.ch !== 'other' && R.byCh[v.ch])}</tr>`).join('') + `</tbody><tfoot><tr><td>All orders</td>${row(tot)}</tr></tfoot>`;
+}
+function renderFunnel(R) {
+  const cps = Object.values(R.byCp).filter(v => v.clicks > 0).sort((a, b) => b.clicks - a.clicks);
+  $('funnel').hidden = !cps.length; if (!cps.length) return;
+  const paid = cps.reduce((t, v) => ({c: t.c + v.clicks, o: t.o + v.orders}), {c: 0, o: 0}), avg = paid.o / paid.c;
+  const maxCr = Math.max(...cps.map(v => v.orders / v.clicks), 1e-9);
+  const med = [...cps].sort((a, b) => a.clicks - b.clicks)[Math.floor(cps.length / 2)].clicks;
+  $('funtable').innerHTML = '<thead><tr><th>Campaign</th><th>Clicks</th><th>Cost per click</th><th>Reported purchases</th><th>Real orders</th><th>Clicks per real order</th><th>Real conversion rate</th><th style="text-align:left">Note</th></tr></thead><tbody>' +
+    cps.map(v => { const cr = v.orders / v.clicks, rcr = v.conv / v.clicks; let note = '';
+      if (v.clicks >= med && cr < avg * 0.5) note = 'Many clicks, few real orders. Check the audience and landing page.';
+      else if (v.orders && rcr > cr * 2) note = `The platform's conversion rate (${(rcr * 100).toFixed(1)}%) is more than double the real one.`;
+      return `<tr><td>${esc(v.name)} <span class="tag">${NAMES[v.ch]}</span></td><td>${num(v.clicks)}</td><td>${eur(v.spend / v.clicks)}</td><td>${num(v.conv, 1)}</td><td>${num(v.orders)}</td><td>${v.orders ? num(v.clicks / v.orders) : '–'}</td><td><span class="crbar" style="width:${cr / maxCr * 60}px"></span>${(cr * 100).toFixed(1)}%</td><td class="flag">${esc(note)}</td></tr>`; }).join('') +
+    `</tbody><tfoot><tr><td>All campaigns</td><td>${num(paid.c)}</td><td></td><td></td><td>${num(paid.o)}</td><td>${paid.o ? num(paid.c / paid.o) : '–'}</td><td>${(avg * 100).toFixed(1)}%</td><td></td></tr></tfoot>`;
+}
+
+async function loadSample() {
+  const files = {google: 'sample-data/google-ads.csv', meta: 'sample-data/meta-ads.csv', orders: 'sample-data/shop-orders.csv'};
+  try {
+    const data = {};
+    for (const k in files) data[k] = readTable(k, await (await fetch(files[k])).text());
+    render(analyse(data), 'Sample data, made up');
+    $('msg').textContent = '';
+  } catch (e) { $('headline').textContent = 'The sample data could not be loaded.'; $('msg').textContent = e.message; }
+}
+
+const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f); });
+const parsed = {};
+for (const k of ['google', 'meta', 'orders']) {
+  $('f-' + k).addEventListener('change', async e => {
+    const f = e.target.files[0], st = $('s-' + k); delete parsed[k];
+    if (!f) { st.textContent = ''; return; }
+    try { parsed[k] = readTable(k, await readFile(f)); st.className = 'st ok'; st.textContent = `${num(parsed[k].length)} rows read`; }
+    catch (err) { st.className = 'st err'; st.textContent = err.message; }
+  });
+}
+$('run').addEventListener('click', () => {
+  if (!parsed.google && !parsed.meta) { $('msg').textContent = 'Choose at least one ad export.'; return; }
+  if (!parsed.orders) { $('msg').textContent = 'Without the shop orders file only reported numbers can be shown.'; }
+  else $('msg').textContent = '';
+  render(analyse(parsed), 'Your files');
+  document.querySelector('.lead').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+});
+$('sample').addEventListener('click', loadSample);
+loadSample();
+}
+</script>
+</body>
+</html>
