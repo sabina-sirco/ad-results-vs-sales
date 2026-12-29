@@ -20,6 +20,7 @@ In my work with paid campaigns for an online shop, the numbers in Google Ads and
 - Real sales split by web shop and mobile app, and by new and returning customers, for every source (paid, email, organic, direct)
 - Sales matched by ID between Google Analytics and the web shop: found in both, only in the shop, only in Analytics, and sales where the amounts differ. Each list can be downloaded as CSV
 - Google Ads totals next to the Analytics sales from Google Ads and the ones found in the web shop
+- Email campaigns: purchases the email platform reported (Brevo, Klaviyo, Mailchimp or any other with a CSV export) next to the sales Google Analytics recorded and the web shop confirmed, for each campaign
 - Clicks per real order and real conversion rate for each campaign, with a note on campaigns that get many clicks but few orders
 
 ## How to use it
@@ -28,8 +29,9 @@ In my work with paid campaigns for an online shop, the numbers in Google Ads and
 2. Export your campaign data from Google Ads and Meta Ads Manager as CSV, with one row per day and campaign.
 3. Export your orders from the web shop (and mobile app, if you have one) with date, revenue, source (UTM source) and, if you have them, platform (web shop or app), campaign and new customer.
 4. Export your sales from Google Analytics with transaction ID and purchase revenue, and if possible date and session source / medium.
-5. Choose the files, check the ID and amount columns, and click **Compare my files**.
-6. Pick the currency label (EUR or BAM) and, if you need it, a from and to date.
+5. For email campaigns, export the campaign statistics from your email platform, with one row per campaign. Purchases appear there only if a purchase is set up as a conversion. If the export has no purchases, add a Conversions column with the number from each campaign report.
+6. Choose the files, check the ID and amount columns, and click **Compare my files**.
+7. Pick the currency label (EUR or BAM) and, if you need it, a from and to date.
 
 To match sales by ID only, you need just the shop orders and the Google Analytics file. The ID can be an order number, a policy number or any other number, as long as it is the same in both places.
 
@@ -39,13 +41,15 @@ Column names are matched loosely (for example "Cost", "Spend" or "Amount spent" 
 
 ## Sample data
 
-The sample data is made up. It describes a fictional online outdoor gear shop in November 2026, with three Google Ads campaigns, two Meta campaigns about 620 orders from the web shop and app, and a Google Analytics list with some missing, extra and different sales. It is not based on any real company's data.
+The sample data is made up. It describes a fictional online outdoor gear shop in November 2026, with three Google Ads campaigns, two Meta campaigns, about 620 orders from the web shop and app, and a Google Analytics list with some missing, extra and different sales. The email file has four made-up email campaigns. It is not based on any real company's data.
 
 ## Limits
 
 - Orders are matched to a channel by the source field in the shop's data, so the result is only as good as the UTM tagging.
 - The tool compares orders within the days covered by the ad exports. It does not model attribution windows or view-through conversions.
 - Amounts can be labelled EUR or BAM, but currencies are not converted. All files should use the same currency.
+- **UTM parameters must be active in the email platform.** Email sales are linked to a campaign by the UTM tags in the email links (`utm_medium=email` and the campaign name). Without them, a sale cannot be connected to an email.
+- Customer names and email addresses are not needed. Remove them from the files.
 - ID matching works only when Google Analytics receives the same ID that the shop saves.
 
 ## Built with
