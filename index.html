@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ad results vs real sales</title>
-<meta name="claude:search" content="A browser tool that compares the purchases Google Ads and Meta Ads report with the orders a web shop actually recorded. You upload CSV exports or load sample data and see reported versus real purchases, real return on ad spend and cost per new customer, by channel, campaign and week. It matches Google Analytics transactions with shop orders by ID, suggests where to move budget, and splits real sales by source and customer type. Laid out like a clean data sheet with a blue title strip, bar comparisons and tables.">
+<meta name="claude:search" content="A browser tool that compares the purchases Google Ads and Meta Ads report with the orders a web shop actually recorded. You upload CSV exports or load sample data and see reported versus real purchases, real return on ad spend and cost per new customer, by channel, campaign and week. It matches Google Analytics transactions with shop orders by ID, compares email campaign purchases reported by Brevo with real sales, suggests where to move budget, and splits real sales by source and customer type. Laid out like a clean data sheet with a blue title strip, bar comparisons and tables.">
 <meta name="description" content="Compare what Google Ads and Meta report with the orders your shop actually recorded.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@ header a{color:#fff}
 .lead{padding:28px 0 8px}
 .lead h2{font-size:clamp(26px,3.6vw,44px);max-width:22ch}
 .lead p{color:var(--mute);max-width:68ch;margin:10px 0 0}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:22px}
 .how div{background:var(--zone);padding:14px 16px}
 .how b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:17px}
 .how span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
@@ -122,7 +122,7 @@ tr.in td:first-child{padding-left:28px}
 <main class="wrap">
   <div class="lead">
     <h2 id="headline">Loading sample data…</h2>
-    <p id="intro">Ad platforms count purchases in their own way, and their numbers usually add up to more sales than the shop actually made. This page puts the platform reports next to the real order list from the web shop and mobile app, so budget decisions can be based on real orders. It also matches each sale in Google Analytics with the web shop by its ID number.</p>
+    <p id="intro">Ad platforms count purchases in their own way, and their numbers usually add up to more sales than the shop actually made. This page puts the platform reports next to the real order list from the web shop and mobile app, so budget decisions can be based on real orders. It also matches each sale in Google Analytics with the web shop by its ID number, and shows which email campaigns brought real sales.</p>
     <p class="tag" id="srcnote"></p>
   </div>
 
@@ -131,7 +131,8 @@ tr.in td:first-child{padding-left:28px}
     <div><b>2. Meta Ads export</b><span>Spend, clicks and the purchases Meta says its ads brought.</span></div>
     <div><b>3. Shop orders</b><span>Every order from the web shop or mobile app, with the source it came from (Google, Meta, email, organic, direct). These are the real sales.</span></div>
     <div><b>4. Google Analytics sales</b><span>The transaction ID and amount of every sale that Analytics recorded.</span></div>
-    <div class="res"><b>Result</b><span>The tool compares 1 and 2 with 3 by channel, campaign and week, and matches 4 with 3 by ID number.</span></div>
+    <div><b>5. Brevo campaigns</b><span>Clicks and the purchases Brevo says each email campaign brought.</span></div>
+    <div class="res"><b>Result</b><span>The tool compares 1, 2 and 5 with 3 by campaign, and matches 4 with 3 by ID number.</span></div>
   </div>
 
   <div class="ctl" style="margin:24px 0">
@@ -175,6 +176,14 @@ tr.in td:first-child{padding-left:28px}
     <p class="sub" id="idwhy"></p>
     <div id="idlist" tabindex="0" role="region" aria-label="List of sales"><table id="idtable"></table></div>
     <div class="btns"><button class="ghost" id="idcsv">Download this list (CSV)</button><span class="tag" id="idnote"></span></div>
+  </section>
+
+  <section id="email">
+    <h3>Email campaigns</h3>
+    <p class="sub">Purchases Brevo reported for each email campaign, next to the sales the web shop really recorded from that email. The campaign name comes from the link in the email (utm_campaign).</p>
+    <div class="figs" id="emfigs"></div>
+    <div class="scroll"><table id="emtable"></table></div>
+    <div class="tag" id="emnote" style="margin-top:12px"></div>
   </section>
 
   <section data-ad>
@@ -228,13 +237,14 @@ tr.in td:first-child{padding-left:28px}
 
   <section>
     <h3>Use your own data</h3>
-    <p class="sub">Choose up to four CSV files. To match sales by ID you only need the last two: shop orders and Google Analytics sales. Everything is calculated in your browser and nothing is uploaded anywhere. Column names are matched loosely, so standard exports usually work as they are. You can also download the sample files to see the expected format: <a href="sample-data/google-ads.csv">Google Ads</a>, <a href="sample-data/meta-ads.csv">Meta</a>, <a href="sample-data/shop-orders.csv">shop orders</a>, <a href="sample-data/ga-transactions.csv">Google Analytics sales</a>. If your export is an Excel file, save it as CSV first.</p>
+    <p class="sub">Choose up to five CSV files. To match sales by ID you only need shop orders and Google Analytics sales. For email campaigns, add the Brevo file to those two. Everything is calculated in your browser and nothing is uploaded anywhere. Column names are matched loosely, so standard exports usually work as they are. You can also download the sample files to see the expected format: <a href="sample-data/google-ads.csv">Google Ads</a>, <a href="sample-data/meta-ads.csv">Meta</a>, <a href="sample-data/shop-orders.csv">shop orders</a>, <a href="sample-data/ga-transactions.csv">Google Analytics sales</a>, <a href="sample-data/brevo-campaigns.csv">Brevo campaigns</a>. Leave out customer names and email addresses, the tool does not need them. If your export is an Excel file, save it as CSV first.</p>
     <div class="panel">
       <div class="inputs">
         <label class="drop"><b>Google Ads export</b><small>Day, Campaign, Cost, Clicks, Conversions, Conv. value</small><input type="file" id="f-google" accept=".csv,text/csv"><div class="st" id="s-google"></div></label>
         <label class="drop"><b>Meta Ads export</b><small>Day, Campaign name, Amount spent, Link clicks, Purchases, Purchases conversion value</small><input type="file" id="f-meta" accept=".csv,text/csv"><div class="st" id="s-meta"></div></label>
         <label class="drop"><b>Shop orders (web shop and app)</b><small>Order or policy ID, Date, Revenue, Source, Platform (web shop or app), Campaign, New customer</small><input type="file" id="f-orders" accept=".csv,text/csv"><div class="st" id="s-orders"></div></label>
         <label class="drop"><b>Google Analytics sales</b><small>Transaction ID, Purchase revenue, Date, Session source / medium, Session campaign</small><input type="file" id="f-ga" accept=".csv,text/csv"><div class="st" id="s-ga"></div></label>
+        <label class="drop"><b>Brevo campaigns</b><small>Campaign name, Sent date, Clicked, Conversions, Conversion value. One row per campaign</small><input type="file" id="f-brevo" accept=".csv,text/csv"><div class="st" id="s-brevo"></div></label>
       </div>
       <div class="cols" id="cols" hidden></div>
       <div class="btns">
@@ -254,6 +264,7 @@ tr.in td:first-child{padding-left:28px}
       <p><b>What the shop misses.</b> The shop's source field depends on UTM tags. Missing tags push paid orders into "direct", so check tagging before trusting either side completely.</p>
       <p><b>Sales missing from Google Analytics.</b> Usually the customer declined cookies, used an ad blocker, or closed the page before the thank-you page loaded. If many are missing, check the purchase tag. Very recent sales can also appear in Analytics a day or two later.</p>
       <p><b>Sales only in Google Analytics.</b> Often test orders, cancelled orders or payments that failed after the purchase was recorded. Check those IDs in the shop.</p>
+      <p><b>Why Brevo reports more sales.</b> By default Brevo counts a purchase made within 7 days after the customer opened or clicked the email. Someone who only opened it and later came from a Google ad is still counted. Analytics counts the visit that led to the sale.</p>
       <p><b>How to use the result.</b> The gap per channel is more useful than the exact numbers. If one channel's reports are much further from reality than another's, its reported ROAS should not be compared directly with the others when moving budget.</p>
     </div>
   </section>
@@ -326,7 +337,8 @@ const COLS = {
   google: {date: ['Day', 'Date'], campaign: ['Campaign', 'Campaign name'], spend: ['Cost', 'Spend', 'Amount spent'], clicks: ['Clicks'], conv: ['Conversions', 'All conv.', 'Purchases'], value: ['Conv. value', 'Conversion value', 'Total conv. value']},
   meta: {date: ['Day', 'Reporting starts', 'Date'], campaign: ['Campaign name', 'Campaign'], spend: ['Amount spent (EUR)', 'Amount spent', 'Spend', 'Cost'], clicks: ['Link clicks', 'Clicks (all)', 'Clicks'], conv: ['Purchases', 'Website purchases', 'Results'], value: ['Purchases conversion value', 'Website purchases conversion value', 'Purchase conversion value', 'Conversion value']},
   orders: {id: ['Order ID', 'Order number', 'Order no', 'Transaction ID', 'Policy ID', 'Policy number', 'Policy no', 'Broj police', 'ID police', 'Broj narudžbe', 'Policy', 'Polica', 'Order', 'ID'], date: ['Date', 'Order date', 'Purchase date', 'Created at', 'Day', 'Datum'], revenue: ['Revenue (EUR)', 'Revenue', 'Total', 'Order total', 'Amount', 'Premium', 'Price', 'Iznos', 'Premija', 'Ukupno', 'Cijena'], source: ['Source', 'UTM source', 'Channel', 'utm_source'], campaign: ['Campaign', 'UTM campaign', 'utm_campaign'], platform: ['Platform', 'Device', 'Store', 'Sales channel', 'Shop'], isNew: ['New customer', 'First order', 'New']},
-  ga: {id: ['Transaction ID', 'Order ID', 'Purchase ID', 'Policy ID', 'Policy number', 'ID'], revenue: ['Purchase revenue', 'Total revenue', 'Gross purchase revenue', 'Revenue', 'Event value', 'Value', 'Amount'], date: ['Date', 'Day', 'Datum'], source: ['Session source / medium', 'Source / medium', 'First user source / medium', 'Session source', 'Source', 'First user source'], medium: ['Session medium', 'Medium', 'First user medium'], campaign: ['Session campaign', 'Campaign', 'First user campaign']}
+  ga: {id: ['Transaction ID', 'Order ID', 'Purchase ID', 'Policy ID', 'Policy number', 'ID'], revenue: ['Purchase revenue', 'Total revenue', 'Gross purchase revenue', 'Revenue', 'Event value', 'Value', 'Amount'], date: ['Date', 'Day', 'Datum'], source: ['Session source / medium', 'Source / medium', 'First user source / medium', 'Session source', 'Source', 'First user source'], medium: ['Session medium', 'Medium', 'First user medium'], campaign: ['Session campaign', 'Campaign', 'First user campaign']},
+  brevo: {campaign: ['Campaign name', 'Name', 'Campaign', 'Subject'], sent: ['Sent date', 'Send date', 'Date sent', 'Sent on', 'Date'], clicks: ['Clicked', 'Unique clicks', 'Clickers', 'Clicks', 'Total clicks'], conv: ['Conversions', 'Total conversions', 'Purchases', 'Orders'], value: ['Conversion value', 'Conversions value', 'Total revenue', 'Revenue']}
 };
 const REQUIRED = {google: ['date', 'spend', 'conv'], meta: ['date', 'spend', 'conv'], orders: ['date', 'revenue']};
 
@@ -489,7 +501,7 @@ function renderFunnel(R) {
 // Finds the header row and keeps all columns, so the person can choose the ID and amount columns themselves.
 function rawTable(kind, text) {
   const rows = parseCSV(text).filter(r => !/^#/.test(r[0].trim())); // Analytics exports start with # lines
-  let hi = rows.findIndex(r => idCol(r, kind) > -1);
+  let hi = rows.findIndex(r => (kind === 'brevo' ? pick(r, COLS.brevo.campaign) : idCol(r, kind)) > -1);
   if (hi < 0) hi = rows.findIndex(r => r.filter(v => v.trim()).length > 1);
   if (hi < 0) throw new Error('No table found in this file');
   return {header: rows[hi], rows: rows.slice(hi + 1)};
@@ -628,6 +640,77 @@ $('idcsv').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], {type: 'text/csv'})); a.download = VIEWS[IDVIEW][0].toLowerCase().replace(/ /g, '-') + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
+// ---------- email campaigns ----------
+const isEmail = src => /e-?mail|newsletter|brevo|sendinblue|klaviyo|mailchimp/i.test(src);
+// "214 (2.6%)" is read as 214, and a percentage alone is not a count
+function count(v) { v = String(v ?? '').replace(/\(.*?\)/g, '').trim(); return !v || v.includes('%') || !/\d/.test(v) ? NaN : toNum(v); }
+const campKey = n => /^\(?not set\)?$|^$/i.test(n.trim()) ? '' : norm(n.replace(/%20|\+/g, ' ')) || n.trim().toLowerCase();
+
+function emailResults(texts, chosen, M, inPeriod, from, to) {
+  // every sale with its source; Analytics is used first because it holds the UTM tags
+  let sales = null;
+  if (M && (M.ga.hasSource || M.shop.hasSource)) {
+    const one = (ga, shop) => { const src = ga && ga.source ? ga : shop || ga; return {src: src.source, campaign: (ga && isEmail(ga.source) && campKey(ga.campaign) && ga.campaign) || (shop && shop.campaign) || '', date: (shop && shop.date) || (ga && ga.date) || '', ga: !!ga, shop: !!shop, rev: shop ? shop.amount : 0}; };
+    sales = [...M.pairs.map(p => one(p.ga, p.shop)), ...M.onlyGa.map(o => one(o)), ...M.onlyShop.map(o => one(null, o))];
+  } else if (!M && texts.orders) {
+    try {
+      const o = readTable('orders', texts.orders, chosen.orders.amount > -1 ? {revenue: chosen.orders.amount} : {});
+      if (o.hasSource) sales = o.map(r => ({src: r.source, campaign: r.campaign, date: key(r.date), ga: false, shop: true, rev: toNum(r.revenue)})).filter(x => inPeriod(x.date));
+    } catch (e) { /* no date or amount: nothing to compare */ }
+  }
+  if (!sales) return null;
+  const rows = new Map(), row = (k, name) => { if (!rows.has(k)) rows.set(k, {name, sent: '', clicks: NaN, conv: NaN, value: NaN, inBrevo: false, ga: 0, real: 0, rev: 0}); return rows.get(k); };
+  const plus = (a, b) => isNaN(a) ? b : isNaN(b) ? a : a + b;
+  if (texts.brevo) {
+    const raw = rawTable('brevo', texts.brevo), c = chosen.brevo, iS = pick(raw.header, COLS.brevo.sent);
+    for (const r of raw.rows) {
+      const name = (r[c.campaign] || '').trim(); if (!campKey(name) || /^(grand )?total$/i.test(name)) continue;
+      const b = row(campKey(name), name), d = iS > -1 && toDate(r[iS]); b.inBrevo = true;
+      if (d) b.sent = key(d);
+      if (c.clicks > -1) b.clicks = plus(b.clicks, count(r[c.clicks]));
+      if (c.conv > -1) b.conv = plus(b.conv, count(r[c.conv]));
+      if (c.value > -1) b.value = plus(b.value, count(r[c.value]));
+    }
+  }
+  for (const x of sales) if (isEmail(x.src)) {
+    const k = campKey(x.campaign), b = row(k, k ? x.campaign.trim() : 'No campaign name');
+    if (x.ga) b.ga++;
+    if (x.shop) { b.real++; b.rev += x.rev; }
+  }
+  // Brevo reports whole campaigns, so one sent outside the period is shown only if it has sales in it
+  const d = sales.map(x => x.date).filter(Boolean).sort(), lo = from || d[0] || '', hi = to || d[d.length - 1] || '9999';
+  const all = [...rows.values()], list = all.filter(b => b.ga || b.real || !b.sent || (b.sent >= lo && b.sent <= hi));
+  if (!list.length) return texts.brevo ? {list, brevo: 0, brevoReal: 0} : null;
+  list.sort((a, b) => b.real - a.real || b.ga - a.ga);
+  const rep = list.filter(b => b.inBrevo && isFinite(b.conv)), sum = (a, f) => a.reduce((t, x) => t + (f(x) || 0), 0);
+  return {list, hasGa: !!M, hasBrevo: !!texts.brevo, hasConv: rep.length > 0, brevo: sum(rep, b => b.conv), brevoReal: sum(rep, b => b.real), brevoVal: sum(rep, b => b.value), real: sum(list, b => b.real), ga: sum(list, b => b.ga), rev: sum(list, b => b.rev), allReal: sales.filter(x => x.shop).length, hidden: all.length - list.length, period: !!(from || to)};
+}
+
+function renderEmail(E) {
+  $('email').hidden = !E; if (!E) return;
+  const none = !E.list.length;
+  $('emfigs').hidden = none; $('emtable').parentElement.hidden = none;
+  if (none) { $('emnote').textContent = 'No email campaigns or email sales in these dates.'; return; }
+  $('emfigs').innerHTML = [
+    ['Real sales from email', num(E.real), `${E.allReal ? Math.round(E.real / E.allReal * 100) : 0}% of all web shop sales`, 1],
+    ['Value of those sales', eur0(E.rev), `${eur(E.rev / E.real)} per sale`],
+    ...(E.hasConv ? [['Purchases Brevo reported', num(E.brevo), `${num(E.brevoReal)} real sales from the same campaigns`]] : [])
+  ].map(([a, b, c, hi]) => `<div class="fig${hi ? ' hi' : ''}"><span>${a}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
+  const B = E.hasBrevo, G = E.hasGa, th = (on, t) => on ? `<th>${t}</th>` : '', td = (on, t, c = '') => on ? `<td class="${c}">${t}</td>` : '';
+  const cells = (b, foot) => { const o = b.real ? b.conv / b.real - 1 : NaN; return td(B, b.sent ? fmtDay(b.sent) : foot ? '' : '–') + td(B, num(b.clicks)) + td(E.hasConv, num(b.conv)) + td(G, num(b.ga)) + td(1, num(b.real)) + td(E.hasConv, pct(o), o > .25 ? 'over' : '') + td(1, eur(b.rev)) + td(B, b.real && isFinite(b.clicks) ? num(b.clicks / b.real) : '–'); };
+  $('emtable').innerHTML = `<thead><tr><th>Campaign</th>${th(B, 'Sent')}${th(B, 'Clicks')}${th(E.hasConv, 'Brevo reported')}${th(G, 'In Analytics')}<th>Real sales</th>${th(E.hasConv, 'Over-reported')}<th>Real value</th>${th(B, 'Clicks per real sale')}</tr></thead><tbody>` +
+    E.list.map(b => `<tr><td>${esc(b.name)}${B && !b.inBrevo && b.name !== 'No campaign name' ? ' <span class="tag">not in the Brevo file</span>' : ''}</td>${cells(b)}</tr>`).join('') +
+    `</tbody><tfoot><tr><td>All email</td>${cells({sent: '', clicks: NaN, conv: NaN, ga: E.ga, real: E.real, rev: E.rev}, 1)}</tr></tfoot>`;
+  const n = [];
+  if (!B) n.push('Add the Brevo file to see clicks and the purchases Brevo reported.');
+  else if (!E.hasConv) n.push('The Brevo file has no purchases column. Open the report of each campaign in Brevo, and add a Conversions column with that number.');
+  if (E.list.some(b => b.name === 'No campaign name')) n.push('"No campaign name" means the sale came from email, but neither file says which campaign.');
+  if (B && E.list.some(b => !b.inBrevo && b.name !== 'No campaign name')) n.push('Campaigns that are not in the Brevo file can be automations, or have a different name in the email link.');
+  if (B && E.period) n.push('Brevo numbers cover the whole campaign, not only the chosen dates.');
+  if (E.hidden) n.push(`Campaigns sent outside these dates and left out: ${num(E.hidden)}.`);
+  $('emnote').textContent = n.join(' ');
+}
+
 // ---------- running the comparison ----------
 // texts: the CSV text per file; chosen: the ID and amount columns per file, when the person changed them
 function compare(texts, chosen, label) {
@@ -639,7 +722,7 @@ function compare(texts, chosen, label) {
   const M = ids.ga && ids.orders ? matchIds(ids.ga, ids.orders, inPeriod) : null;
   const hasAds = data.google || data.meta;
   if (hasAds && !(data.google || []).length && !(data.meta || []).length) throw new Error('The ad exports have no data in these dates.');
-  if (!hasAds && !M.pairs.length && !M.onlyGa.length && !M.onlyShop.length) throw new Error('There are no sales in these dates.');
+  if (!hasAds && M && !M.pairs.length && !M.onlyGa.length && !M.onlyShop.length) throw new Error('There are no sales in these dates.');
   if (texts.orders && hasAds) {
     try {
       const o = readTable('orders', texts.orders, chosen.orders.amount > -1 ? {revenue: chosen.orders.amount, id: chosen.orders.id} : {});
@@ -651,25 +734,33 @@ function compare(texts, chosen, label) {
       } else msgs.push('The shop file has no source column, so real orders cannot be split by channel. Add a source column, or a Google Analytics file with the source.');
     } catch (e) { msgs.push('Shop orders are used only for ID matching. ' + e.message + '.'); }
   }
+  const E = emailResults(texts, chosen, M, inPeriod, from, to);
+  if (texts.brevo && !E) msgs.push('For email campaigns, add the Google Analytics sales with the source, or a shop file with a source column.');
+  if (!hasAds && !M && !E) throw new Error(msgs.join(' '));
   if (hasAds) render(analyse(data), label);
-  else {
+  else if (!M) {
+    document.querySelectorAll('[data-ad]').forEach(e => e.hidden = true);
+    $('headline').textContent = `Brevo reported ${num(E.brevo)} purchases. The web shop recorded ${num(E.brevoReal)} from those emails.`;
+    $('srcnote').textContent = label;
+  } else {
     document.querySelectorAll('[data-ad]').forEach(e => e.hidden = true);
     $('headline').textContent = `Google Analytics recorded ${num(M.pairs.length + M.onlyGa.length)} sales. The web shop recorded ${num(M.pairs.length + M.onlyShop.length)}.`;
     const d = [...M.pairs.map(p => p.shop.date || p.ga.date), ...M.onlyGa.map(o => o.date), ...M.onlyShop.map(o => o.date)].filter(Boolean).sort();
     $('srcnote').textContent = label + (d.length ? ` · ${fmtDay(d[0])} to ${fmtDay(d[d.length - 1])}` : '');
   }
   renderIds(M, data.google);
+  renderEmail(E);
   return msgs;
 }
-const autoCols = (k, raw) => ({id: idCol(raw.header, k), amount: pick(raw.header, COLS[k].revenue)});
+const autoCols = (k, raw) => k === 'brevo' ? Object.fromEntries(['campaign', 'clicks', 'conv', 'value'].map(f => [f, pick(raw.header, COLS.brevo[f])])) : {id: idCol(raw.header, k), amount: pick(raw.header, COLS[k].revenue)};
 
-const FILES = {google: 'google-ads.csv', meta: 'meta-ads.csv', orders: 'shop-orders.csv', ga: 'ga-transactions.csv'};
+const FILES = {google: 'google-ads.csv', meta: 'meta-ads.csv', orders: 'shop-orders.csv', ga: 'ga-transactions.csv', brevo: 'brevo-campaigns.csv'};
 let SHOWN = null;
 async function loadSample() {
   try {
     const texts = {}, chosen = {};
     for (const k in FILES) texts[k] = await (await fetch('sample-data/' + FILES[k])).text();
-    for (const k of ['ga', 'orders']) chosen[k] = autoCols(k, rawTable(k, texts[k]));
+    for (const k of ['ga', 'orders', 'brevo']) chosen[k] = autoCols(k, rawTable(k, texts[k]));
     CUR = $('cur').value = 'EUR'; $('from').value = $('to').value = '';
     SHOWN = [texts, chosen, 'Sample data, made up'];
     compare(...SHOWN);
@@ -678,11 +769,11 @@ async function loadSample() {
 }
 
 const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f); });
-const own = {}, ownCols = {ga: {id: -1, amount: -1}, orders: {id: -1, amount: -1}}, headers = {};
+const own = {}, ownCols = {ga: {id: -1, amount: -1}, orders: {id: -1, amount: -1}, brevo: {}}, headers = {};
 function renderCols() {
-  const T = {ga: 'Google Analytics', orders: 'Web shop'}, F = {id: 'ID column', amount: 'amount column'};
+  const T = {ga: 'Google Analytics', orders: 'Web shop', brevo: 'Brevo'}, F = {id: 'ID column', amount: 'amount column', campaign: 'campaign name', clicks: 'clicks', conv: 'purchases', value: 'purchase value'};
   $('cols').hidden = !Object.keys(headers).length;
-  $('cols').innerHTML = ['ga', 'orders'].filter(k => headers[k]).flatMap(k => ['id', 'amount'].map(f => `<label>${T[k]}: ${F[f]}<select data-k="${k}" data-f="${f}"><option value="-1">Not chosen</option>${headers[k].map((h, i) => `<option value="${i}"${i === ownCols[k][f] ? ' selected' : ''}>${esc(h.trim() || 'Column ' + (i + 1))}</option>`).join('')}</select></label>`)).join('');
+  $('cols').innerHTML = ['ga', 'orders', 'brevo'].filter(k => headers[k]).flatMap(k => Object.keys(ownCols[k]).map(f => `<label>${T[k]}: ${F[f]}<select data-k="${k}" data-f="${f}"><option value="-1">Not chosen</option>${headers[k].map((h, i) => `<option value="${i}"${i === ownCols[k][f] ? ' selected' : ''}>${esc(h.trim() || 'Column ' + (i + 1))}</option>`).join('')}</select></label>`)).join('');
 }
 $('cols').addEventListener('change', e => { const {k, f} = e.target.dataset; ownCols[k][f] = +e.target.value; });
 for (const k in FILES) {
@@ -691,7 +782,7 @@ for (const k in FILES) {
     st.className = 'st'; st.textContent = '';
     if (f) try {
       const text = await readFile(f); let n;
-      if (k === 'ga' || k === 'orders') { const raw = rawTable(k, text); n = raw.rows.length; headers[k] = raw.header; ownCols[k] = autoCols(k, raw); }
+      if (k !== 'google' && k !== 'meta') { const raw = rawTable(k, text); n = raw.rows.length; headers[k] = raw.header; ownCols[k] = autoCols(k, raw); }
       else n = readTable(k, text).length;
       own[k] = text; st.className = 'st ok'; st.textContent = `${num(n)} rows read`;
     } catch (err) { st.className = 'st err'; st.textContent = err.message; }
@@ -700,11 +791,12 @@ for (const k in FILES) {
 }
 function runOwn() {
   const ads = own.google || own.meta, say = t => { $('msg').textContent = t; };
-  if (!ads && !(own.ga && own.orders)) return say('Choose at least one ad export, or both the shop orders and the Google Analytics sales.');
+  if (!ads && !(own.orders && (own.ga || own.brevo))) return say('Choose at least one ad export, or the shop orders together with the Google Analytics sales or the Brevo campaigns.');
+  if (own.brevo && ownCols.brevo.campaign < 0) return say('Choose the column with the campaign name in the Brevo file first.');
   const noId = own.ga && own.orders ? ['ga', 'orders'].filter(k => ownCols[k].id < 0) : [];
   if (noId.length && !ads) return say('Choose the ID column for both files first.');
   try {
-    const next = [{...own}, {ga: {...ownCols.ga}, orders: {...ownCols.orders}}, 'Your files'], msgs = compare(...next);
+    const next = [{...own}, {ga: {...ownCols.ga}, orders: {...ownCols.orders}, brevo: {...ownCols.brevo}}, 'Your files'], msgs = compare(...next);
     SHOWN = next; $('ctlmsg').textContent = '';
     if (noId.length) msgs.push('Choose the ID column for both files to match sales by ID.');
     if (own.ga && !own.orders) msgs.push('Add the shop orders file to match sales by ID.');
