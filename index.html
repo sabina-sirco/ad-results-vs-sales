@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ad results vs real sales</title>
-<meta name="claude:search" content="A browser tool that compares the purchases Google Ads and Meta Ads report with the orders a web shop actually recorded. You upload CSV exports or load sample data and see reported versus real purchases, real return on ad spend and cost per new customer, by channel, campaign and week. It also suggests where to move budget, splits real sales by web shop and app and by new and returning customers, and shows clicks per real order. Laid out like a clean data sheet with a blue title strip, bar comparisons and tables.">
+<meta name="claude:search" content="A browser tool that compares the purchases Google Ads and Meta Ads report with the orders a web shop actually recorded. You upload CSV exports or load sample data and see reported versus real purchases, real return on ad spend and cost per new customer, by channel, campaign and week. It matches Google Analytics transactions with shop orders by ID, suggests where to move budget, and splits real sales by source and customer type. Laid out like a clean data sheet with a blue title strip, bar comparisons and tables.">
 <meta name="description" content="Compare what Google Ads and Meta report with the orders your shop actually recorded.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -12,6 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#e8ebf5);--mute:light-dark(#5a5f6e,#9aa1b5);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcf0,#252d48);--blue:#1240e0;--blue2:light-dark(#1240e0,#5b7fff);--real:light-dark(#0b0b0f,#e8ebf5);--warn:light-dark(#b4231a,#ff7a6e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.fig b{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
 a{color:var(--blue2)}
@@ -31,6 +32,8 @@ header a{color:#fff}
 .how .res{background:var(--blue);color:#fff}.how .res span{color:#fff;opacity:.9}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}
 .ctl label{font-weight:600;font-size:14px}
+input[type=date]{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=date]:focus-visible{outline:2px solid var(--blue2);outline-offset:1px}
 input[type=number]{font:16px Inter,sans-serif;width:6.5em;min-height:44px;padding:0 10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 input[type=number]:focus-visible{outline:2px solid var(--blue2);outline-offset:1px}
 td input[type=number]{width:7.5em;min-height:38px;text-align:right}
@@ -95,6 +98,18 @@ button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 .notes b{color:var(--ink)}
 footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .tag{font-size:13px;color:var(--mute)}
+select{font:15px Inter,sans-serif;min-height:44px;padding:0 10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+select:focus-visible{outline:2px solid var(--blue2);outline-offset:1px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 16px;margin-top:16px}
+.cols label{font-size:13px;font-weight:600;display:block}.cols select{display:block;width:100%;margin-top:4px}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.filt button{min-height:44px;padding:0 14px;font-size:14px;background:var(--zone);color:var(--ink)}
+.filt button[aria-pressed=true]{background:var(--blue);color:#fff}
+.warnbox{border-left:4px solid var(--warn);background:var(--zone);padding:12px 16px;margin:0 0 16px;font-size:15px}
+.warnbox p{margin:0 0 6px}.warnbox p:last-child{margin:0}
+#idlist{max-height:480px;overflow:auto}#idlist th{position:sticky;top:0;background:var(--bg)}
+#idlist td:nth-child(3),#idlist th:nth-child(3){text-align:left}
+tr.in td:first-child{padding-left:28px}
 @media(max-width:600px){.bars .row{grid-template-columns:minmax(0,1fr)}.fig b{font-size:26px}}
 </style>
 </head>
@@ -107,7 +122,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 <main class="wrap">
   <div class="lead">
     <h2 id="headline">Loading sample data…</h2>
-    <p id="intro">Ad platforms count purchases in their own way, and their numbers usually add up to more sales than the shop actually made. This page puts the platform reports next to the real order list from the web shop and mobile app, so budget decisions can be based on real orders.</p>
+    <p id="intro">Ad platforms count purchases in their own way, and their numbers usually add up to more sales than the shop actually made. This page puts the platform reports next to the real order list from the web shop and mobile app, so budget decisions can be based on real orders. It also matches each sale in Google Analytics with the web shop by its ID number.</p>
     <p class="tag" id="srcnote"></p>
   </div>
 
@@ -115,12 +130,21 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
     <div><b>1. Google Ads export</b><span>Spend, clicks and the purchases Google says its ads brought.</span></div>
     <div><b>2. Meta Ads export</b><span>Spend, clicks and the purchases Meta says its ads brought.</span></div>
     <div><b>3. Shop orders</b><span>Every order from the web shop or mobile app, with the source it came from (Google, Meta, email, organic, direct). These are the real sales.</span></div>
-    <div class="res"><b>Result</b><span>The tool matches 1 and 2 against 3, by channel, campaign and week.</span></div>
+    <div><b>4. Google Analytics sales</b><span>The transaction ID and amount of every sale that Analytics recorded.</span></div>
+    <div class="res"><b>Result</b><span>The tool compares 1 and 2 with 3 by channel, campaign and week, and matches 4 with 3 by ID number.</span></div>
   </div>
 
-  <div class="figs" id="figs"></div>
+  <div class="ctl" style="margin:24px 0">
+    <label for="cur">Currency</label>
+    <select id="cur"><option value="EUR">EUR (€)</option><option value="BAM">BAM (KM)</option></select>
+    <label for="from">From</label><input type="date" id="from">
+    <label for="to">To</label><input type="date" id="to">
+    <button class="ghost" id="alldates">All dates</button>
+    <span class="tag" id="ctlmsg" role="status">The currency changes the label only. Amounts are not converted.</span>
+  </div>
+  <div class="figs" id="figs" data-ad></div>
 
-  <section>
+  <section data-ad>
     <div class="grid2">
       <div>
         <h3>Purchases by channel</h3>
@@ -138,19 +162,34 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
     </div>
   </section>
 
-  <section>
+  <section id="ids">
+    <h3>Match sales by ID</h3>
+    <p class="sub">Each transaction ID in Google Analytics is looked up in the web shop's list of orders or policies. This shows which sales are in both places, which are missing from one, and where the amounts differ.</p>
+    <div class="warnbox" id="idwarn" hidden></div>
+    <div class="figs" id="idfigs"></div>
+    <div class="grid2">
+      <div><div class="scroll"><table id="idtotals"></table></div></div>
+      <div id="idsrcbox"><div class="scroll"><table id="idsrc"></table></div></div>
+    </div>
+    <div class="filt" id="idfilt"></div>
+    <p class="sub" id="idwhy"></p>
+    <div id="idlist" tabindex="0" role="region" aria-label="List of sales"><table id="idtable"></table></div>
+    <div class="btns"><button class="ghost" id="idcsv">Download this list (CSV)</button><span class="tag" id="idnote"></span></div>
+  </section>
+
+  <section data-ad>
     <h3>Channels</h3>
     <p class="sub">Real ROAS is real revenue divided by spend. Cost per new customer counts only orders marked as a first purchase.</p>
     <div class="scroll"><table id="chtable"></table></div>
   </section>
 
-  <section>
+  <section data-ad>
     <h3>Campaigns</h3>
     <p class="sub">Matched by campaign name between the ad export and the shop's order list. Sorted by spend.</p>
     <div class="scroll"><table id="cptable"></table></div>
   </section>
 
-  <section id="plan">
+  <section id="plan" data-ad>
     <h3>Where to move budget</h3>
     <p class="sub">Each campaign is judged by its real ROAS, from orders in the web shop and app, not by what the platform reports. Set the real ROAS your margins need. The new budgets are filled in from the advice and you can change any of them.</p>
     <div class="ctl">
@@ -165,7 +204,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
     <p class="tag">The forecast assumes each campaign keeps its current real cost per order and order value. In practice, results usually get weaker as a budget grows, so treat bigger increases as a test, not a promise. Brand search campaigns are also limited by how many people search for the brand name, so more budget there may not bring more orders.</p>
   </section>
 
-  <section id="who">
+  <section id="who" data-ad>
     <h3>Who buys, and where</h3>
     <p class="sub">All real orders in the period, by the source the shop recorded. This shows which channels bring new customers, and whether people buy in the web shop or the mobile app.</p>
     <div class="grid2">
@@ -181,7 +220,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
     <div class="scroll" style="margin-top:20px"><table id="srctable"></table></div>
   </section>
 
-  <section id="funnel">
+  <section id="funnel" data-ad>
     <h3>From click to real order</h3>
     <p class="sub">How many clicks each campaign needed for one real order. Campaigns that get a lot of clicks but few orders usually point to a problem after the click: the wrong audience, a weak landing page or a slow checkout. Checking those pages in a tool like Microsoft Clarity is a good next step.</p>
     <div class="scroll"><table id="funtable"></table></div>
@@ -189,13 +228,15 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 
   <section>
     <h3>Use your own data</h3>
-    <p class="sub">Choose up to three CSV files. Everything is calculated in your browser and nothing is uploaded anywhere. Column names are matched loosely, so standard exports usually work as they are. You can also download the sample files to see the expected format: <a href="sample-data/google-ads.csv">Google Ads</a>, <a href="sample-data/meta-ads.csv">Meta</a>, <a href="sample-data/shop-orders.csv">shop orders</a>.</p>
+    <p class="sub">Choose up to four CSV files. To match sales by ID you only need the last two: shop orders and Google Analytics sales. Everything is calculated in your browser and nothing is uploaded anywhere. Column names are matched loosely, so standard exports usually work as they are. You can also download the sample files to see the expected format: <a href="sample-data/google-ads.csv">Google Ads</a>, <a href="sample-data/meta-ads.csv">Meta</a>, <a href="sample-data/shop-orders.csv">shop orders</a>, <a href="sample-data/ga-transactions.csv">Google Analytics sales</a>. If your export is an Excel file, save it as CSV first.</p>
     <div class="panel">
       <div class="inputs">
         <label class="drop"><b>Google Ads export</b><small>Day, Campaign, Cost, Clicks, Conversions, Conv. value</small><input type="file" id="f-google" accept=".csv,text/csv"><div class="st" id="s-google"></div></label>
         <label class="drop"><b>Meta Ads export</b><small>Day, Campaign name, Amount spent, Link clicks, Purchases, Purchases conversion value</small><input type="file" id="f-meta" accept=".csv,text/csv"><div class="st" id="s-meta"></div></label>
-        <label class="drop"><b>Shop orders (web shop and app)</b><small>Order ID, Date, Revenue, Source, Platform (web shop or app), Campaign, New customer</small><input type="file" id="f-orders" accept=".csv,text/csv"><div class="st" id="s-orders"></div></label>
+        <label class="drop"><b>Shop orders (web shop and app)</b><small>Order or policy ID, Date, Revenue, Source, Platform (web shop or app), Campaign, New customer</small><input type="file" id="f-orders" accept=".csv,text/csv"><div class="st" id="s-orders"></div></label>
+        <label class="drop"><b>Google Analytics sales</b><small>Transaction ID, Purchase revenue, Date, Session source / medium, Session campaign</small><input type="file" id="f-ga" accept=".csv,text/csv"><div class="st" id="s-ga"></div></label>
       </div>
+      <div class="cols" id="cols" hidden></div>
       <div class="btns">
         <button id="run">Compare my files</button>
         <button class="ghost" id="sample">Back to sample data</button>
@@ -211,21 +252,27 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
       <p><b>Both platforms claim the same sale.</b> A customer who saw a Meta ad and later clicked a Google ad can be counted once by each platform, but there is only one order.</p>
       <p><b>Modelled conversions.</b> When cookies are declined, platforms estimate some conversions. These appear in reports but cannot be matched to a single order.</p>
       <p><b>What the shop misses.</b> The shop's source field depends on UTM tags. Missing tags push paid orders into "direct", so check tagging before trusting either side completely.</p>
+      <p><b>Sales missing from Google Analytics.</b> Usually the customer declined cookies, used an ad blocker, or closed the page before the thank-you page loaded. If many are missing, check the purchase tag. Very recent sales can also appear in Analytics a day or two later.</p>
+      <p><b>Sales only in Google Analytics.</b> Often test orders, cancelled orders or payments that failed after the purchase was recorded. Check those IDs in the shop.</p>
       <p><b>How to use the result.</b> The gap per channel is more useful than the exact numbers. If one channel's reports are much further from reality than another's, its reported ROAS should not be compared directly with the others when moving budget.</p>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap">
-  Sample data is made up: a fictional online outdoor gear shop, November 2026, in euros. Built with plain HTML and JavaScript and published on GitHub Pages.
+  Sample data is made up: a fictional online outdoor gear shop, November 2026. Built with plain HTML and JavaScript and published on GitHub Pages.
 </div></footer>
 
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const eur = n => isFinite(n) ? '€' + n.toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '–';
-const eur0 = n => isFinite(n) ? '€' + Math.round(n).toLocaleString('en-GB') : '–';
+// amounts are shown in the chosen currency, never converted
+let CUR = 'EUR';
+const SIGN = {EUR: '€'};
+const money = s => SIGN[CUR] ? (s[0] === '-' ? '-' + SIGN[CUR] + s.slice(1) : SIGN[CUR] + s) : s + ' ' + CUR;
+const eur = n => isFinite(n) ? money(n.toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2})) : '–';
+const eur0 = n => isFinite(n) ? money(Math.round(n).toLocaleString('en-GB')) : '–';
 const num = (n, d = 0) => isFinite(n) ? n.toLocaleString('en-GB', {maximumFractionDigits: d}) : '–';
 const x2 = n => isFinite(n) && n > 0 ? n.toFixed(2) + '×' : '–';
 const pct = n => isFinite(n) ? (n > 0 ? '+' : '') + Math.round(n * 100) + '%' : '–';
@@ -261,6 +308,7 @@ function toDate(v) {
   v = String(v || '').trim(); let m;
   if (m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return new Date(+m[1], m[2] - 1, +m[3]);
   if (m = v.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/)) return new Date(+m[3], m[2] - 1, +m[1]);
+  if (m = v.match(/^(20\d{2})(0[1-9]|1[0-2])([0-3]\d)(\d{2})?$/)) return new Date(+m[1], m[2] - 1, +m[3]); // Google Analytics: 20261101
   const d = new Date(v); return isNaN(d) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
 const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -277,16 +325,18 @@ function pick(header, names) {
 const COLS = {
   google: {date: ['Day', 'Date'], campaign: ['Campaign', 'Campaign name'], spend: ['Cost', 'Spend', 'Amount spent'], clicks: ['Clicks'], conv: ['Conversions', 'All conv.', 'Purchases'], value: ['Conv. value', 'Conversion value', 'Total conv. value']},
   meta: {date: ['Day', 'Reporting starts', 'Date'], campaign: ['Campaign name', 'Campaign'], spend: ['Amount spent (EUR)', 'Amount spent', 'Spend', 'Cost'], clicks: ['Link clicks', 'Clicks (all)', 'Clicks'], conv: ['Purchases', 'Website purchases', 'Results'], value: ['Purchases conversion value', 'Website purchases conversion value', 'Purchase conversion value', 'Conversion value']},
-  orders: {id: ['Order ID', 'Order', 'ID', 'Order number'], date: ['Date', 'Order date', 'Created at', 'Day'], revenue: ['Revenue (EUR)', 'Revenue', 'Total', 'Order total', 'Amount'], source: ['Source', 'UTM source', 'Channel', 'utm_source'], campaign: ['Campaign', 'UTM campaign', 'utm_campaign'], platform: ['Platform', 'Device', 'Store', 'Sales channel', 'Shop'], isNew: ['New customer', 'First order', 'New']}
+  orders: {id: ['Order ID', 'Order number', 'Order no', 'Transaction ID', 'Policy ID', 'Policy number', 'Policy no', 'Broj police', 'ID police', 'Broj narudžbe', 'Policy', 'Polica', 'Order', 'ID'], date: ['Date', 'Order date', 'Purchase date', 'Created at', 'Day', 'Datum'], revenue: ['Revenue (EUR)', 'Revenue', 'Total', 'Order total', 'Amount', 'Premium', 'Price', 'Iznos', 'Premija', 'Ukupno', 'Cijena'], source: ['Source', 'UTM source', 'Channel', 'utm_source'], campaign: ['Campaign', 'UTM campaign', 'utm_campaign'], platform: ['Platform', 'Device', 'Store', 'Sales channel', 'Shop'], isNew: ['New customer', 'First order', 'New']},
+  ga: {id: ['Transaction ID', 'Order ID', 'Purchase ID', 'Policy ID', 'Policy number', 'ID'], revenue: ['Purchase revenue', 'Total revenue', 'Gross purchase revenue', 'Revenue', 'Event value', 'Value', 'Amount'], date: ['Date', 'Day', 'Datum'], source: ['Session source / medium', 'Source / medium', 'First user source / medium', 'Session source', 'Source', 'First user source'], medium: ['Session medium', 'Medium', 'First user medium'], campaign: ['Session campaign', 'Campaign', 'First user campaign']}
 };
-const REQUIRED = {google: ['date', 'spend', 'conv'], meta: ['date', 'spend', 'conv'], orders: ['date', 'revenue', 'source']};
+const REQUIRED = {google: ['date', 'spend', 'conv'], meta: ['date', 'spend', 'conv'], orders: ['date', 'revenue']};
 
-function readTable(kind, text) {
+function readTable(kind, text, chosen) {
   const rows = parseCSV(text);
   // ad exports sometimes have title lines above the header: find the first row that has the required columns
   let hi = rows.findIndex(r => REQUIRED[kind].every(k => pick(r, COLS[kind][k]) > -1));
   if (hi < 0) throw new Error('Could not find the columns ' + REQUIRED[kind].map(k => COLS[kind][k][0]).join(', '));
   const idx = {}; for (const k in COLS[kind]) idx[k] = pick(rows[hi], COLS[kind][k]);
+  Object.assign(idx, chosen);
   const out = [];
   for (const r of rows.slice(hi + 1)) {
     const d = toDate(r[idx.date]); if (!d) continue; // skips total rows
@@ -295,6 +345,7 @@ function readTable(kind, text) {
     out.push(o);
   }
   if (!out.length) throw new Error('No dated rows found');
+  out.hasSource = idx.source > -1;
   return out;
 }
 
@@ -337,12 +388,13 @@ function analyse(data) {
     if (o.campaign) add(byCp, o.ch + '|' + o.campaign.toLowerCase(), t => { f(t); t.name = t.name || o.campaign; t.ch = o.ch; });
   }
   const dates = [...days].sort();
-  return {bySrc, hasPlat: inRange.some(o => o.plat), byCh, byCp, byWk, tot, allRev, allOrders: inRange.length, from: dates[0], to: dates[dates.length - 1], channels: Object.keys(byCh).filter(c => c !== 'other')};
+  return {bySrc, hasPlat: inRange.some(o => o.plat), hasNew: inRange.some(o => o.isNew), byCh, byCp, byWk, tot, allRev, allOrders: inRange.length, from: dates[0], to: dates[dates.length - 1], channels: Object.keys(byCh).filter(c => c !== 'other')};
 }
 
 const fmtDay = k => { const [y, m, d] = k.split('-'); return new Date(+y, m - 1, +d).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}); };
 
 function render(R, label) {
+  document.querySelectorAll('[data-ad]').forEach(e => e.hidden = false);
   LAST = R; PLAN = {};
   const t = R.tot, over = t.orders ? t.conv / t.orders - 1 : NaN;
   $('headline').textContent = t.orders
@@ -355,7 +407,7 @@ function render(R, label) {
     ['Reported purchases', num(t.conv), t.orders ? `${pct(over)} more than real orders` : ''],
     ['Real orders from ads', num(t.orders), R.allOrders ? `out of ${num(R.allOrders)} orders in total` : ''],
     ['Real ROAS', x2(t.rev / t.spend), `platforms said ${x2(t.value / t.spend)}`, 1],
-    ['Cost per new customer', eur(t.spend / t.newc), `${num(t.newc)} first-time buyers from ads`]
+    ['Cost per new customer', eur(t.spend / t.newc), R.hasNew ? `${num(t.newc)} first-time buyers from ads` : 'needs a New customer column']
   ];
   $('figs').innerHTML = figs.map(([a, b, c, hi]) => `<div class="fig${hi ? ' hi' : ''}"><span>${a}</span><b>${esc(b)}</b><small>${esc(c || '')}</small></div>`).join('');
 
@@ -412,6 +464,7 @@ function renderWho(R) {
   const seg = (a, b, ca, cb) => { const t = a + b || 1, pa = Math.round(a / t * 100); return `<div class="sb"><i class="${ca}" style="width:${pa}%">${pa >= 12 ? pa + '%' : ''}</i><i class="${cb}" style="width:${100 - pa}%">${100 - pa >= 12 ? (100 - pa) + '%' : ''}</i></div>`; };
   $('platbars').parentElement.hidden = !R.hasPlat;
   $('platbars').innerHTML = src.map(([k, v]) => `<div class="row"><b>${esc(k)}</b>${seg(v.web, v.app, 'a', 'b')}</div>`).join('');
+  $('newbars').parentElement.hidden = !R.hasNew;
   $('newbars').innerHTML = src.map(([k, v]) => `<div class="row"><b>${esc(k)}</b>${seg(v.newc, v.orders - v.newc, 'n', 'o')}</div>`).join('');
   const tot = src.reduce((t, [, v]) => { for (const f in t) t[f] += v[f]; return t; }, {orders: 0, rev: 0, web: 0, app: 0, newc: 0, newRev: 0});
   const row = (v, paid) => `<td>${num(v.orders)}</td><td>${eur0(v.rev)}</td><td>${eur(v.rev / v.orders)}</td>${R.hasPlat ? `<td>${num(v.web)}</td><td>${num(v.app)}</td>` : ''}<td>${num(v.newc)}</td><td>${Math.round(v.newc / v.orders * 100)}%</td><td>${paid ? eur(paid.spend / v.newc) : '–'}</td>`;
@@ -432,33 +485,242 @@ function renderFunnel(R) {
     `</tbody><tfoot><tr><td>All campaigns</td><td>${num(paid.c)}</td><td></td><td></td><td>${num(paid.o)}</td><td>${paid.o ? num(paid.c / paid.o) : '–'}</td><td>${(avg * 100).toFixed(1)}%</td><td></td></tr></tfoot>`;
 }
 
+// ---------- matching by ID ----------
+// Finds the header row and keeps all columns, so the person can choose the ID and amount columns themselves.
+function rawTable(kind, text) {
+  const rows = parseCSV(text).filter(r => !/^#/.test(r[0].trim())); // Analytics exports start with # lines
+  let hi = rows.findIndex(r => idCol(r, kind) > -1);
+  if (hi < 0) hi = rows.findIndex(r => r.filter(v => v.trim()).length > 1);
+  if (hi < 0) throw new Error('No table found in this file');
+  return {header: rows[hi], rows: rows.slice(hi + 1)};
+}
+function idCol(header, kind) {
+  const i = pick(header, COLS[kind].id);
+  return i > -1 && !/date|datum|total|amount|status|source/.test(norm(header[i])) ? i : -1;
+}
+const cleanId = v => String(v ?? '').trim().replace(/^[#'’]+/, '').replace(/\s+/g, '').toUpperCase();
+
+function collect(kind, raw, col) {
+  const at = k => pick(raw.header, COLS[kind][k]), iD = at('date'), iS = at('source'), iM = kind === 'ga' ? at('medium') : -1, iC = at('campaign');
+  const map = new Map(); let noId = 0, rounded = 0;
+  for (const r of raw.rows) {
+    const id = cleanId(r[col.id]);
+    if (!id) continue; // total rows have no ID
+    if (/^\(?(NOTSET|OTHER)\)?$/.test(id)) { noId++; continue; }
+    if (/^\d([.,]\d+)?E\+\d+$/.test(id)) rounded++;
+    const o = map.get(id) || {id: String(r[col.id]).trim(), amount: 0, rows: 0, date: '', source: '', campaign: ''};
+    o.amount += toNum(r[col.amount]); o.rows++;
+    if (!o.date && iD > -1) { const d = toDate(r[iD]); if (d) o.date = key(d); }
+    if (!o.source && iS > -1) { o.source = (r[iS] || '').trim(); if (iM > -1 && iM !== iS && r[iM] && !o.source.includes('/')) o.source += ' / ' + r[iM].trim(); }
+    if (!o.campaign && iC > -1) o.campaign = (r[iC] || '').trim();
+    map.set(id, o);
+  }
+  return {map, noId, rounded, hasAmount: col.amount > -1, hasSource: iS > -1};
+}
+
+function matchIds(ga, shop, inPeriod) {
+  const pairs = [], gaLeft = new Map(ga.map), shopLeft = new Map(shop.map);
+  const link = (gk, sk) => { pairs.push({ga: gaLeft.get(gk), shop: shopLeft.get(sk)}); gaLeft.delete(gk); shopLeft.delete(sk); };
+  for (const k of ga.map.keys()) if (shopLeft.has(k)) link(k, k);
+  // Excel removes zeros at the start of a number, so 00123 and 123 are treated as the same ID
+  const bare = k => /^\d+$/.test(k) ? k.replace(/^0+(?=\d)/, '') : k, left = new Map();
+  for (const k of shopLeft.keys()) left.set(bare(k), left.has(bare(k)) ? null : k);
+  for (const k of [...gaLeft.keys()]) { const s = left.get(bare(k)); if (s && shopLeft.has(s)) link(k, s); }
+  // a sale is only missing if the other file covers its date
+  const span = m => { const d = [...m.values()].map(o => o.date).filter(Boolean).sort(); return d.length ? [d[0], d[d.length - 1]] : null; };
+  const gs = span(ga.map), ss = span(shop.map), inside = (o, s) => !s || !o.date || (o.date >= s[0] && o.date <= s[1]);
+  // the chosen period is applied after matching, so a sale dated a day apart in the two files is still matched
+  const chosen = o => inPeriod(o.date), kept = pairs.filter(p => chosen(p.shop.date ? p.shop : p.ga));
+  const shopAll = [...shopLeft.values()].filter(chosen), gaAll = [...gaLeft.values()].filter(chosen);
+  const onlyShop = shopAll.filter(o => inside(o, gs)), onlyGa = gaAll.filter(o => inside(o, ss));
+  const amounts = ga.hasAmount && shop.hasAmount;
+  for (const p of pairs) p.diff = amounts ? Math.round((p.ga.amount - p.shop.amount) * 100) / 100 : 0;
+  return {pairs: kept, all: pairs, onlyShop, onlyGa, amounts, differ: kept.filter(p => Math.abs(p.diff) > 0.01), outside: shopAll.length - onlyShop.length + gaAll.length - onlyGa.length, ga, shop, gs, ss};
+}
+
+const isGoogleAds = src => /google|adwords/i.test(src) && /cpc|ppc|paid|cross-network|pmax/i.test(src);
+// source of a shop order, taken from the Analytics row with the same ID
+function sourceFromGa(src) {
+  if (isGoogleAds(src)) return 'google';
+  const [s, m = ''] = src.toLowerCase().split('/').map(x => x.trim());
+  if (/organic/.test(m)) return 'organic';
+  if (channelOf(s) === 'meta') return /cpc|ppc|paid|cpm|ads?\b/.test(m) || !m ? 'meta' : 'social';
+  if (channelOf(s) === 'google') return 'other sources';
+  if (/email/.test(m)) return 'email';
+  return s || 'not known';
+}
+
+let IDS = null, IDVIEW = 'onlyShop';
+const VIEWS = {
+  onlyShop: ['Only in the web shop', 'Real sales that Google Analytics did not record.'],
+  onlyGa: ['Only in Google Analytics', 'IDs that are not in the web shop file. Check if they were test, cancelled or failed orders.'],
+  differ: ['Different amount', 'The ID is in both places, but the amount is not the same.'],
+  pairs: ['In both', 'Sales found in Google Analytics and in the web shop.']
+};
+function renderIds(M, ads) {
+  IDS = M; $('ids').hidden = !M; if (!M) return;
+  const sum = (a, f) => a.reduce((t, x) => t + (f(x) || 0), 0);
+  const nP = M.pairs.length, nS = nP + M.onlyShop.length, nG = nP + M.onlyGa.length;
+  const gaRows = [...M.pairs.map(p => p.ga), ...M.onlyGa], shopRows = [...M.pairs.map(p => p.shop), ...M.onlyShop];
+  const share = (a, b) => b ? (a / b * 100).toFixed(1).replace(/\.0$/, '') + '%' : '–';
+
+  const warn = [];
+  if (!nP) { const eg = m => { const v = m.values().next().value; return v ? v.id : 'none'; }; warn.push(`No ID is the same in both files. Check that the right ID columns are chosen. Example from Google Analytics: ${eg(M.ga.map)}. Example from the web shop: ${eg(M.shop.map)}.`); }
+  if (M.ga.rounded + M.shop.rounded) warn.push(`${num(M.ga.rounded + M.shop.rounded)} IDs look like 1.23E+11. Excel has shortened them and they cannot be matched. Export the file again and do not save it in Excel, or set the ID column to Text first.`);
+  if (M.amounts && nP > 4 && M.differ.length > nP / 2) warn.push('Most amounts are different. Check that both files use the same currency, and that tax, discounts and delivery are counted in the same way.');
+  if (!M.amounts) warn.push('An amount column is missing in one of the files, so only the IDs are compared.');
+  if (ads && ads.length) {
+    const a = ads.map(r => key(r.date)).sort(), b = [...M.pairs.map(p => p.shop.date || p.ga.date), ...M.onlyGa.map(o => o.date), ...M.onlyShop.map(o => o.date)].filter(Boolean).sort();
+    if (b.length && (b[0] < a[0] || b[b.length - 1] > a[a.length - 1])) warn.push(`The Google Ads file covers ${fmtDay(a[0])} to ${fmtDay(a[a.length - 1])}, but the sales cover ${fmtDay(b[0])} to ${fmtDay(b[b.length - 1])}. Set From and To at the top to the same days before you compare the totals.`);
+  }
+  $('idwarn').hidden = !warn.length; $('idwarn').innerHTML = warn.map(w => `<p>${esc(w)}</p>`).join('');
+
+  $('idfigs').innerHTML = [
+    ['Found in both', num(nP), `${share(nP, nS)} of web shop sales`, 1],
+    ['Only in the web shop', num(M.onlyShop.length), M.shop.hasAmount ? `${eur(sum(M.onlyShop, o => o.amount))} not in Analytics` : ''],
+    ['Only in Google Analytics', num(M.onlyGa.length), M.ga.hasAmount ? `${eur(sum(M.onlyGa, o => o.amount))} not in the shop` : ''],
+    ['Different amount', M.amounts ? num(M.differ.length) : '–', M.amounts ? `${eur(sum(M.differ, p => p.diff))} in total` : '']
+  ].map(([a, b, c, hi]) => `<div class="fig${hi ? ' hi' : ''}"><span>${a}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
+
+  const rows = [], val = (has, v) => has ? eur(v) : '–';
+  if (ads && ads.length) rows.push(['Google Ads reported', num(sum(ads, a => toNum(a.conv)), 1), eur(sum(ads, a => toNum(a.value)))]);
+  const paidPairs = M.pairs.filter(p => isGoogleAds(p.ga.source)), paidGa = gaRows.filter(o => isGoogleAds(o.source));
+  if (paidGa.length) {
+    rows.push(['Analytics: from Google Ads', num(paidGa.length), val(M.ga.hasAmount, sum(paidGa, o => o.amount))]);
+    rows.push(['of those, found in the web shop', num(paidPairs.length), val(M.shop.hasAmount, sum(paidPairs, p => p.shop.amount)), 1]);
+  }
+  rows.push(['Google Analytics, all sales', num(nG), val(M.ga.hasAmount, sum(gaRows, o => o.amount))], ['Web shop, all sales', num(nS), val(M.shop.hasAmount, sum(shopRows, o => o.amount))]);
+  $('idtotals').innerHTML = '<thead><tr><th>Totals side by side</th><th>Sales</th><th>Value</th></tr></thead><tbody>' + rows.map(([a, b, c, sub]) => `<tr${sub ? ' class="in"' : ''}><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('') + '</tbody>';
+
+  $('idsrcbox').hidden = !M.ga.hasSource;
+  const by = {}, S = src => by[src || '(not set)'] = by[src || '(not set)'] || {n: 0, ok: 0, rev: 0};
+  for (const o of gaRows) S(o.source).n++;
+  for (const p of M.pairs) { const b = S(p.ga.source); b.ok++; b.rev += p.shop.amount; }
+  $('idsrc').innerHTML = '<thead><tr><th>Source in Analytics</th><th>Sales in Analytics</th><th>Found in web shop</th><th>Web shop value</th></tr></thead><tbody>' + Object.entries(by).sort((a, b) => b[1].n - a[1].n).map(([k, b]) => `<tr><td>${esc(k)}</td><td>${num(b.n)}</td><td>${num(b.ok)}</td><td>${val(M.shop.hasAmount, b.rev)}</td></tr>`).join('') + '</tbody>';
+
+  const notes = [];
+  if (M.outside) notes.push(`Left out because the other file does not cover their date: ${num(M.outside)}`);
+  if (M.ga.noId) notes.push(`Analytics rows without a transaction ID: ${num(M.ga.noId)}`);
+  $('idnote').textContent = notes.join(' · ');
+  IDVIEW = ['onlyShop', 'onlyGa', 'differ', 'pairs'].find(v => M[v].length) || 'pairs';
+  renderIdList();
+}
+const idRows = view => (view === 'onlyShop' ? IDS.onlyShop.map(shop => ({shop})) : view === 'onlyGa' ? IDS.onlyGa.map(ga => ({ga})) : [...IDS[view]])
+  .map(p => { const a = p.shop || p.ga, n = [];
+    if (p.ga && p.ga.rows > 1) n.push(`${p.ga.rows} rows in Analytics`);
+    if (p.shop && p.shop.rows > 1) n.push(`${p.shop.rows} rows in the shop file`);
+    if (p.ga && p.shop && IDS.amounts && p.shop.amount && Math.abs(p.ga.amount - 2 * p.shop.amount) < 0.02) n.push('Analytics has exactly double, the sale may be counted twice');
+    return {id: a.id, date: a.date || (p.ga && p.ga.date) || '', source: (p.ga && p.ga.source) || (p.shop && p.shop.source) || '', ga: p.ga && IDS.ga.hasAmount ? p.ga.amount : NaN, shop: p.shop && IDS.shop.hasAmount ? p.shop.amount : NaN, diff: p.ga && p.shop && IDS.amounts ? p.diff : NaN, note: n.join('. ')}; })
+  .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+function renderIdList() {
+  $('idfilt').innerHTML = Object.entries(VIEWS).map(([k, [t]]) => `<button type="button" data-v="${k}" aria-pressed="${k === IDVIEW}">${t} (${num(IDS[k].length)})</button>`).join('');
+  $('idwhy').textContent = VIEWS[IDVIEW][1];
+  const rows = idRows(IDVIEW), MAX = 500;
+  $('idtable').innerHTML = rows.length ? '<thead><tr><th>ID</th><th>Date</th><th>Source</th><th>Google Analytics</th><th>Web shop</th><th>Difference</th><th style="text-align:left">Note</th></tr></thead><tbody>' +
+    rows.slice(0, MAX).map(r => `<tr><td>${esc(r.id)}</td><td>${r.date ? fmtDay(r.date) : '–'}</td><td>${esc(r.source || '–')}</td><td>${eur(r.ga)}</td><td>${eur(r.shop)}</td><td class="${Math.abs(r.diff) > 0.01 ? 'over' : ''}">${eur(r.diff)}</td><td class="why">${esc(r.note)}</td></tr>`).join('') + '</tbody>' +
+    (rows.length > MAX ? `<tfoot><tr><td colspan="7">Showing the first ${MAX} of ${num(rows.length)}. Download the list to see all.</td></tr></tfoot>` : '') : '<tbody><tr><td>None</td></tr></tbody>';
+  $('idcsv').disabled = !rows.length;
+}
+$('idfilt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; IDVIEW = b.dataset.v; renderIdList(); $('idfilt').querySelector('[aria-pressed=true]').focus(); });
+$('idcsv').addEventListener('click', () => {
+  const q = v => { v = String(v); if (/^[=+@\-]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, n = v => isFinite(v) ? v.toFixed(2) : '';
+  const csv = [['ID', 'Date', 'Source', `Google Analytics (${CUR})`, `Web shop (${CUR})`, 'Difference', 'Note'], ...idRows(IDVIEW).map(r => [r.id, r.date, r.source, n(r.ga), n(r.shop), n(r.diff), r.note])].map(r => r.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], {type: 'text/csv'})); a.download = VIEWS[IDVIEW][0].toLowerCase().replace(/ /g, '-') + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+// ---------- running the comparison ----------
+// texts: the CSV text per file; chosen: the ID and amount columns per file, when the person changed them
+function compare(texts, chosen, label) {
+  const data = {}, msgs = [], from = $('from').value, to = $('to').value;
+  const inPeriod = d => !d || ((!from || d >= from) && (!to || d <= to)); // rows without a date are always kept
+  for (const k of ['google', 'meta']) if (texts[k]) data[k] = readTable(k, texts[k]).filter(r => inPeriod(key(r.date)));
+  const ids = {};
+  for (const k of ['ga', 'orders']) if (texts[k] && chosen[k].id > -1) ids[k] = collect(k, rawTable(k, texts[k]), chosen[k]);
+  const M = ids.ga && ids.orders ? matchIds(ids.ga, ids.orders, inPeriod) : null;
+  const hasAds = data.google || data.meta;
+  if (hasAds && !(data.google || []).length && !(data.meta || []).length) throw new Error('The ad exports have no data in these dates.');
+  if (!hasAds && !M.pairs.length && !M.onlyGa.length && !M.onlyShop.length) throw new Error('There are no sales in these dates.');
+  if (texts.orders && hasAds) {
+    try {
+      const o = readTable('orders', texts.orders, chosen.orders.amount > -1 ? {revenue: chosen.orders.amount, id: chosen.orders.id} : {});
+      if (o.hasSource) data.orders = o;
+      else if (M && ids.ga.hasSource) {
+        const src = new Map(M.all.map(p => [cleanId(p.shop.id), p.ga]));
+        for (const r of o) { const g = src.get(cleanId(r.id)); r.source = g ? sourceFromGa(g.source) : 'not known'; r.campaign = g && !/not set/i.test(g.campaign) ? g.campaign : ''; }
+        data.orders = o; msgs.push('The shop file has no source column, so the source of each sale is taken from Google Analytics by ID.');
+      } else msgs.push('The shop file has no source column, so real orders cannot be split by channel. Add a source column, or a Google Analytics file with the source.');
+    } catch (e) { msgs.push('Shop orders are used only for ID matching. ' + e.message + '.'); }
+  }
+  if (hasAds) render(analyse(data), label);
+  else {
+    document.querySelectorAll('[data-ad]').forEach(e => e.hidden = true);
+    $('headline').textContent = `Google Analytics recorded ${num(M.pairs.length + M.onlyGa.length)} sales. The web shop recorded ${num(M.pairs.length + M.onlyShop.length)}.`;
+    const d = [...M.pairs.map(p => p.shop.date || p.ga.date), ...M.onlyGa.map(o => o.date), ...M.onlyShop.map(o => o.date)].filter(Boolean).sort();
+    $('srcnote').textContent = label + (d.length ? ` · ${fmtDay(d[0])} to ${fmtDay(d[d.length - 1])}` : '');
+  }
+  renderIds(M, data.google);
+  return msgs;
+}
+const autoCols = (k, raw) => ({id: idCol(raw.header, k), amount: pick(raw.header, COLS[k].revenue)});
+
+const FILES = {google: 'google-ads.csv', meta: 'meta-ads.csv', orders: 'shop-orders.csv', ga: 'ga-transactions.csv'};
+let SHOWN = null;
 async function loadSample() {
-  const files = {google: 'sample-data/google-ads.csv', meta: 'sample-data/meta-ads.csv', orders: 'sample-data/shop-orders.csv'};
   try {
-    const data = {};
-    for (const k in files) data[k] = readTable(k, await (await fetch(files[k])).text());
-    render(analyse(data), 'Sample data, made up');
+    const texts = {}, chosen = {};
+    for (const k in FILES) texts[k] = await (await fetch('sample-data/' + FILES[k])).text();
+    for (const k of ['ga', 'orders']) chosen[k] = autoCols(k, rawTable(k, texts[k]));
+    CUR = $('cur').value = 'EUR'; $('from').value = $('to').value = '';
+    SHOWN = [texts, chosen, 'Sample data, made up'];
+    compare(...SHOWN);
     $('msg').textContent = '';
   } catch (e) { $('headline').textContent = 'The sample data could not be loaded.'; $('msg').textContent = e.message; }
 }
 
 const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f); });
-const parsed = {};
-for (const k of ['google', 'meta', 'orders']) {
+const own = {}, ownCols = {ga: {id: -1, amount: -1}, orders: {id: -1, amount: -1}}, headers = {};
+function renderCols() {
+  const T = {ga: 'Google Analytics', orders: 'Web shop'}, F = {id: 'ID column', amount: 'amount column'};
+  $('cols').hidden = !Object.keys(headers).length;
+  $('cols').innerHTML = ['ga', 'orders'].filter(k => headers[k]).flatMap(k => ['id', 'amount'].map(f => `<label>${T[k]}: ${F[f]}<select data-k="${k}" data-f="${f}"><option value="-1">Not chosen</option>${headers[k].map((h, i) => `<option value="${i}"${i === ownCols[k][f] ? ' selected' : ''}>${esc(h.trim() || 'Column ' + (i + 1))}</option>`).join('')}</select></label>`)).join('');
+}
+$('cols').addEventListener('change', e => { const {k, f} = e.target.dataset; ownCols[k][f] = +e.target.value; });
+for (const k in FILES) {
   $('f-' + k).addEventListener('change', async e => {
-    const f = e.target.files[0], st = $('s-' + k); delete parsed[k];
-    if (!f) { st.textContent = ''; return; }
-    try { parsed[k] = readTable(k, await readFile(f)); st.className = 'st ok'; st.textContent = `${num(parsed[k].length)} rows read`; }
-    catch (err) { st.className = 'st err'; st.textContent = err.message; }
+    const f = e.target.files[0], st = $('s-' + k); delete own[k]; delete headers[k];
+    st.className = 'st'; st.textContent = '';
+    if (f) try {
+      const text = await readFile(f); let n;
+      if (k === 'ga' || k === 'orders') { const raw = rawTable(k, text); n = raw.rows.length; headers[k] = raw.header; ownCols[k] = autoCols(k, raw); }
+      else n = readTable(k, text).length;
+      own[k] = text; st.className = 'st ok'; st.textContent = `${num(n)} rows read`;
+    } catch (err) { st.className = 'st err'; st.textContent = err.message; }
+    renderCols();
   });
 }
-$('run').addEventListener('click', () => {
-  if (!parsed.google && !parsed.meta) { $('msg').textContent = 'Choose at least one ad export.'; return; }
-  if (!parsed.orders) { $('msg').textContent = 'Without the shop orders file only reported numbers can be shown.'; }
-  else $('msg').textContent = '';
-  render(analyse(parsed), 'Your files');
+function runOwn() {
+  const ads = own.google || own.meta, say = t => { $('msg').textContent = t; };
+  if (!ads && !(own.ga && own.orders)) return say('Choose at least one ad export, or both the shop orders and the Google Analytics sales.');
+  const noId = own.ga && own.orders ? ['ga', 'orders'].filter(k => ownCols[k].id < 0) : [];
+  if (noId.length && !ads) return say('Choose the ID column for both files first.');
+  try {
+    const next = [{...own}, {ga: {...ownCols.ga}, orders: {...ownCols.orders}}, 'Your files'], msgs = compare(...next);
+    SHOWN = next; $('ctlmsg').textContent = '';
+    if (noId.length) msgs.push('Choose the ID column for both files to match sales by ID.');
+    if (own.ga && !own.orders) msgs.push('Add the shop orders file to match sales by ID.');
+    if (ads && !own.orders) msgs.push('Without the shop orders file only reported numbers can be shown.');
+    say(msgs.join(' '));
+  } catch (e) { return say(e.message); }
   document.querySelector('.lead').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-});
+}
+$('run').addEventListener('click', runOwn);
+function refresh() {
+  if (!SHOWN) return;
+  CUR = $('cur').value;
+  try { compare(...SHOWN); $('ctlmsg').textContent = ''; } catch (e) { $('ctlmsg').textContent = e.message + ' The page still shows the previous dates.'; }
+}
+for (const id of ['cur', 'from', 'to']) $(id).addEventListener('change', refresh);
+$('alldates').addEventListener('click', () => { $('from').value = $('to').value = ''; refresh(); });
 $('sample').addEventListener('click', loadSample);
 loadSample();
 }
